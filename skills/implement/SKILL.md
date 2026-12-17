@@ -9,7 +9,7 @@ Deliver the complete confirmed outcome with the **least justified code and compl
 
 ## Inputs
 
-Use the requested change or ticket and any supplied acceptance criteria. Invoke [$elicit-with-context](../elicit-with-context/SKILL.md) when a material user-held decision remains unresolved.
+Use the requested change or ticket and any supplied acceptance criteria. If a material user-held decision remains open, invoke the `elicit` skill and obtain confirmation before dependent work.
 
 ## Method
 
@@ -18,7 +18,7 @@ Use the requested change or ticket and any supplied acceptance criteria. Invoke 
 3. **Improve.** Once the change works, invoke [$measure-code-complexity](../measure-code-complexity/SKILL.md) on the changed production files, using the branch base for file selection. Pass its saved report and interpretation to [$code-cleanup](../code-cleanup/SKILL.md) with the fixed candidate and affected capability. Read the returned report file and adjudicate every candidate, including changes in related unchanged files. Resolve preservation gaps before applying accepted transformations.
 4. **Verify and review.** Run required repository checks and the complete relevant existing suite. Invoke [$code-review](../code-review/SKILL.md) on the resulting candidate with its behavioural authorities and quality evidence. Read the returned report file. Check its assessment status and coverage before resolving its findings. Refresh an incomplete or stale review before treating the candidate as independently reviewed.
 
-For both cleanup and review, **adjudicate each finding** against the request, actual code and documented constraints. Apply required corrections and proportionate improvements. Reject inapplicable findings with concrete evidence and record each disposition and its reason. For example, a request to add internal validation may be redundant when every supported entry already enforces that invariant at runtime. A preferred style or lower metric alone does not justify a change. Resolve material user-held decisions through `$elicit-with-context`.
+For both cleanup and review, **adjudicate each finding** against the request, actual code and documented constraints. Apply required corrections and proportionate improvements. Reject inapplicable findings with concrete evidence and record each disposition and its reason. For example, a request to add internal validation may be redundant when every supported entry already enforces that invariant at runtime. A preferred style or lower metric alone does not justify a change. Invoke the `elicit` skill to resolve material user-held decisions before applying the affected changes.
 
 After edits, refresh affected checks and remeasure the same selected files. Keep prior reports for caller-owned comparisons. After a material edit, repeat independent review of the revised candidate.
 

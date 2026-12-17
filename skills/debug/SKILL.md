@@ -9,7 +9,7 @@ Establish a supported causal mechanism before repairing a defect. Use **systemat
 
 ## Inputs
 
-Take the defect and diagnosis or repair intent from the request. Inspect the affected code and failure evidence. Requirements and documented contracts govern intended behaviour. Code and runtime observations establish actual behaviour. Use [$elicit-with-context](../elicit-with-context/SKILL.md) for material user-held gaps that inspection cannot resolve.
+Take the defect and diagnosis or repair intent from the request. Inspect the affected code and failure evidence. Requirements and documented contracts govern intended behaviour. Code and runtime observations establish actual behaviour. If inspection leaves a material question for the user, invoke the `elicit` skill and obtain confirmation before dependent work.
 
 Preserve unrelated work and original failure evidence. Keep production and external systems read-only. Protect secrets and unnecessary personal data in probes, captures and reports.
 

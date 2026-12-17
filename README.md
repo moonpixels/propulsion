@@ -108,22 +108,21 @@ $upgrade-dependencies in Shelf to the newest compatible stable versions
 
 Lifecycle entry points invoke these focused capabilities when needed. You can also call them directly.
 
-| Skill                                                                         | Purpose                                                                                        |
-| ----------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| [$elicit](skills/elicit/SKILL.md)                                             | Resolve material questions and decisions through a confirmed dialogue.                         |
-| [$elicit-with-context](skills/elicit-with-context/SKILL.md)                   | Clarify a software task while maintaining project terminology and qualifying decision records. |
-| [$research](skills/research/SKILL.md)                                         | Produce a durable cited research report.                                                       |
-| [$select-packages](skills/select-packages/SKILL.md)                           | Delegate read-only discovery and return a succinct package recommendation.                     |
-| [$modular-design](skills/modular-design/SKILL.md)                             | Design simple interfaces that hide domain knowledge and complexity.                            |
-| [$test-design](skills/test-design/SKILL.md)                                   | Design minimal tests for observable behaviour.                                                 |
-| [$measure-code-complexity](skills/measure-code-complexity/SKILL.md)           | Measure code complexity and interpret signals that warrant attention.                          |
-| [$code-cleanup](skills/code-cleanup/SKILL.md)                                 | Independently identify deletions and simplifications that preserve behaviour.                  |
-| [$code-review](skills/code-review/SKILL.md)                                   | Independently assess code against requirements and engineering standards.                      |
-| [$maintain-agents](skills/maintain-agents/SKILL.md)                           | Keep project instructions in `AGENTS.md` concise and current.                                  |
-| [$maintain-ubiquitous-language](skills/maintain-ubiquitous-language/SKILL.md) | Sharpen project terminology and maintain `GLOSSARY.md`.                                        |
-| [$maintain-decision-records](skills/maintain-decision-records/SKILL.md)       | Preserve significant technical rationale and decision history.                                 |
-| [$write-prose](skills/write-prose/SKILL.md)                                   | Write clear, succinct UK English.                                                              |
-| [$write-skill](skills/write-skill/SKILL.md)                                   | Create or refactor concise skills and verify their behaviour.                                  |
+| Skill                                                                         | Purpose                                                                       |
+| ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| [$elicit](skills/elicit/SKILL.md)                                             | Resolve material questions and decisions through a confirmed dialogue.        |
+| [$research](skills/research/SKILL.md)                                         | Produce a durable cited research report.                                      |
+| [$select-packages](skills/select-packages/SKILL.md)                           | Delegate read-only discovery and return a succinct package recommendation.    |
+| [$modular-design](skills/modular-design/SKILL.md)                             | Design simple interfaces that hide domain knowledge and complexity.           |
+| [$test-design](skills/test-design/SKILL.md)                                   | Design minimal tests for observable behaviour.                                |
+| [$measure-code-complexity](skills/measure-code-complexity/SKILL.md)           | Measure code complexity and interpret signals that warrant attention.         |
+| [$code-cleanup](skills/code-cleanup/SKILL.md)                                 | Independently identify deletions and simplifications that preserve behaviour. |
+| [$code-review](skills/code-review/SKILL.md)                                   | Independently assess code against requirements and engineering standards.     |
+| [$maintain-agents](skills/maintain-agents/SKILL.md)                           | Keep project instructions in `AGENTS.md` concise and current.                 |
+| [$maintain-ubiquitous-language](skills/maintain-ubiquitous-language/SKILL.md) | Sharpen project terminology and maintain `GLOSSARY.md`.                       |
+| [$maintain-decision-records](skills/maintain-decision-records/SKILL.md)       | Preserve significant technical rationale and decision history.                |
+| [$write-prose](skills/write-prose/SKILL.md)                                   | Write clear, succinct UK English.                                             |
+| [$write-skill](skills/write-skill/SKILL.md)                                   | Create or refactor concise skills and verify their behaviour.                 |
 
 ## Sources and acknowledgements
 

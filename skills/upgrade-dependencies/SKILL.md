@@ -11,7 +11,7 @@ Deliver the newest compatible stable dependencies within scope through **increme
 
 Take the codebase and limits from the request. By default, include major upgrades, development packages, package-manager pins, CI actions, and build or container dependencies. Change language/runtime versions only when requested. Prefer the newest compatible LTS, or actively supported stable release where LTS does not exist. Explicit limits take precedence.
 
-Use repository instructions, manifests, lockfiles, workspace ownership, runtime pins, and CI or deployment constraints. Resolve discoverable facts first. Invoke [$elicit-with-context](../elicit-with-context/SKILL.md) only for unresolved material decisions, such as expanding scope to unblock a target. Leave commits, publication, deployment, and machine-wide changes to separately authorised work.
+Use repository instructions, manifests, lockfiles, workspace ownership, runtime pins, and CI or deployment constraints. Resolve discoverable facts first. Invoke the `elicit` skill only for unresolved material decisions, such as expanding scope to unblock a target. Obtain confirmation before acting on those decisions. Leave commits, publication, deployment, and machine-wide changes to separately authorised work.
 
 ## Method
 

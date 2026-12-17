@@ -10,7 +10,7 @@ Aggressively reduce code and maintenance burden. Relentlessly challenge unnecess
 
 ## Inputs
 
-Take the feature, module, file or codebase from the request. Default to **10 outer iterations**, overridable by the caller. Include related unchanged code and tests across the affected capability. Preserve unrelated work. Resolve material scope or preservation uncertainty through [$elicit-with-context](../elicit-with-context/SKILL.md) before dependent changes.
+Take the feature, module, file or codebase from the request. Default to **10 outer iterations**, overridable by the caller. Include related unchanged code and tests across the affected capability. Preserve unrelated work. Invoke the `elicit` skill to resolve material scope or preservation uncertainty before dependent changes.
 
 ## Method
 
