@@ -1,29 +1,57 @@
 ---
 name: elicit
-description: Resolve material user-held information and decisions when a bounded task needs clarification or stress-testing.
+description: Establish shared understanding with the user. Use when exploring an idea, clarifying ambiguous intent or resolving material questions that need the user's input.
 ---
 
 # Elicit
 
-Return confirmed shared understanding by relentlessly traversing a bounded **decision tree**. The user owns their information and decisions. The caller owns downstream action.
+## Overview
 
-A branch is **material** when differing answers could change the outcome, scope, constraints, trade-offs, success conditions, or a consequential choice. Include choices the agent could otherwise guess. Leave routine details within established direction to the caller.
+Uncover what the user wants, including what they have yet to consider. Obtain explicit agreement on the whole before handing back to the caller.
 
-## Inputs
+## References
 
-Take the task, intended outcome and authority boundary from the request or caller handoff. Resolve discoverable facts through task-scoped read-only inspection before dependent questioning. Verify uncertain or changing claims. Current behaviour is evidence, not authority for intended behaviour. Leave substantial research and changes to the caller.
+Read each reference when its condition applies.
 
-## Method
+- [Discovery and clarification techniques](references/techniques.md) before mapping the decision tree.
 
-1. **Map the tree.** Track material branches, dependencies, and their disposition internally: open, resolved by user answer or evidence, explicitly delegated, or excluded by agreed scope. Preserve compatible answers. Assumptions, recommendations, and unanswered questions leave branches open.
-2. **Ask one question per turn.** Choose the highest-impact open branch whose prerequisites are settled. Explain what the answer changes. For a real choice, offer materially different viable options and a grounded recommendation. Ask directly for missing information. Leave room for the user's own answer and wait before relying on it.
-3. **Challenge and recompute.** After each answer or discovery, stress-test the proposal and affected answers against the goal, facts, alternatives, implications, concrete scenarios, and counterexamples. Directly identify factual errors, contradictions, and choices that undermine the goal. Explain the evidence or conflict before asking the resolving question. Distinguish evidence from inference and legitimate preferences from errors. Respect fixed constraints while surfacing conflicts that make them untenable. Acknowledge and correct your own mistaken interpretation. Reopen affected decisions, add exposed branches, and recompute dependencies before continuing.
-4. **Clarify the same decision.** Resolve ambiguity before relying on an answer. When the user asks for explanation or shows confusion, read [question clarification](references/clarification.md) and rephrase without changing the choice. Close clear answers without ceremonial repetition. An informed preference settles a viable choice. A factual contradiction remains unresolved while dependent work requires it.
-5. **Traverse to saturation.** Follow answers into dependent branches, then return to unresolved siblings. Use no question quota. An exhausted list, workable outline, or empty set of askable questions is insufficient. Walk the complete outcome and decision interactions through relevant responsibilities, inputs and outputs, defaults, states and transitions, time boundaries, visibility, exceptions, failure and recovery, and success evidence. Reopen consequential gaps and continue until every material branch has a supported disposition and a fresh coverage pass adds or reopens none.
-6. **Confirm the whole.** Present a concise, self-contained synthesis of facts, decisions, scope, constraints, consequential implications, delegated choices, and observable success conditions. Ask one question for explicit agreement. Corrections or later evidence reopen affected branches. Repeat traversal and coverage before confirming the revision. Reuse an earlier confirmed synthesis only when it covers the complete outcome and rechecking finds no material gap or change. Agreement to one option does not confirm the whole.
+## Rules
 
-## Finish
+Apply every relevant rule.
 
-Return the confirmed synthesis to the caller. Create no durable artefact or state change.
+- Work read-only. Leave substantial research, artefacts and subsequent action to the caller.
+- Test materiality. Could two plausible answers produce meaningfully different outcomes within the agreed scope? Resolve every such choice, however confident your guess. Leave routine details to the caller.
+- Resolve discoverable facts through relevant evidence before questioning. Distinguish what happens now from what the user intends.
+- Close a branch only through a sufficient user answer, authoritative evidence of fact, explicit delegation or agreed exclusion. Count indirect answers. Keep deferred decisions open.
+- Ask one question about one issue at a time. Wait for the answer.
+- Use **funnel questioning**. Open with the user's intent where unknown, probe gaps and narrow to closed questions as choices become clear.
+- When viable alternatives help, explain their trade-offs and leave room for another answer. Recommend an option only when you can justify it against the user's goals.
+- Challenge faulty premises, contradictions and choices that undermine the goal. Explain the conflict. Respect informed preferences unless new information changes their basis.
+- When either party misunderstands, change technique without changing the decision. Correct your own misinterpretations, preserve clear answers and clarify only the gap.
 
-**Done only when** every material branch has a supported disposition, a fresh coverage pass opens none, and the user has confirmed the complete synthesis. If a necessary fact or decision is unavailable, report it and the dependent work. Deferral leaves that work unresolved unless the user changes scope or explicitly delegates the choice.
+## Steps
+
+Complete these steps in order.
+
+1. Map the outcome, scope and material questions in an internal **decision tree**. Track dependencies and the basis for closing each branch.
+2. Apply **breadth-first search** while questions can advance understanding.
+    - Ask the highest-impact open question at the shallowest depth. Descend early only to settle a prerequisite or clarify an answer.
+    - After every answer or discovery, reassess the entire tree. Close answered branches, uncover omissions, set aside exclusions, reopen invalidated decisions and recalculate priorities and dependencies.
+3. Test for **theoretical saturation**. Walk the outcome end to end. Check for assumptions, conflicting decisions, boundaries, exceptions, failures and recovery. Resume questioning and repeat the review until it adds or reopens no material branch. Use no question limit.
+4. If any branch remains open, report the blocker. Otherwise, use **closed-loop communication**. Present the synthesis and ask for explicit agreement on the whole. After corrections, reassess the tree, repeat steps 2–3 and reconfirm. Reuse earlier confirmation only if a fresh review finds the whole outcome unchanged and complete.
+
+## Output
+
+Return the following.
+
+- On confirmation, a concise, self-contained synthesis covering the outcome, motivation, scope, exclusions, material facts and decisions, constraints, trade-offs, delegated choices and observable success criteria as applicable.
+- If blocked, identify the missing evidence or decision and the work it blocks. Leave the affected branches open.
+
+## Completion
+
+Every check must pass before declaring the work complete. Verify silently unless evidence is required. Correct failures or report blocked work as incomplete.
+
+- [ ] Every material branch has a supported resolution.
+- [ ] A full coverage review added or reopened no material branches.
+- [ ] The user explicitly confirmed the complete, current synthesis.
+- [ ] Elicitation left all artefacts and external state unchanged.
