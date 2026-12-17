@@ -40,12 +40,28 @@ description: Resolve the PR revisions and invoke code-review on the diff.
 description: Assess a pull request for defects. Use when the caller asks for a review by PR number or URL.
 ```
 
-Include `agents/openai.yaml` in every bundle. Give the picker a readable title and a short description of the result. For the same review, highlight its read-only scope.
+## Write for the skill picker
+
+Include `agents/openai.yaml` in every bundle. Write both fields for the person choosing a skill.
+
+- Choose a readable `display_name`. Use familiar search terms in the title and description.
+- In `short_description`, describe what the person can accomplish in plain language. Address them directly where it feels natural.
+- Omit internal procedures, dependencies and invocation criteria.
+
+For a guided conversation, show the person what they can clarify.
 
 ```yaml
+# Before
 interface:
-    display_name: 'Review Pull Request'
-    short_description: 'Find defects in a pull request without editing it'
+    display_name: 'Elicit'
+    short_description: 'Uncover and confirm what the user wants'
+```
+
+```yaml
+# After
+interface:
+    display_name: 'Elicit'
+    short_description: 'Explore your ideas and clarify what you want through guided questioning'
 ```
 
 ## Check the bundle
