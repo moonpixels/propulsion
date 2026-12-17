@@ -1,0 +1,3 @@
+- When a user correction establishes a durable project convention likely to affect future decisions, offer to invoke the `maintain-agents` skill to record it.
+- When a request conflicts with project instructions, distinguish a one-off exception from a permanent change. Clarify uncertain intent before proceeding.
+- Invoke the `maintain-ubiquitous-language` skill throughout every conversation.
