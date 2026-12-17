@@ -12,13 +12,27 @@
 
 **Explicit invocation**: A skill is selected by name in the request. This is Propulsion's default entry mode.
 
-**Implicit invocation**: The agent selects a skill without a named request because its trigger applies.
+**Implicit invocation**: The agent selects a skill without a named request because its trigger applies. Propulsion allows this by default.
+
+**Explicit-only skill**: A skill the user must select by name. The agent cannot start it automatically, so a workflow that needs to invoke it must account for that restriction.
+
+**Canonical skill name**: The exact value of `name` in a skill's `SKILL.md` frontmatter, independent of its installation path and the agent's invocation syntax.
 
 **Composed invocation**: A skill invokes another skill as part of its workflow, using the called skill's public contract. Composition is distinct from implicit selection.
 
 **Duplicated procedure**: A composing skill or supporting resource repeats execution rules owned by a skill it delegates to. Caller-specific inputs, sequencing, authority boundaries and outcome checks define composition rather than duplicated procedure.
 
 **Package selection**: A supporting capability that delegates read-only discovery and evaluation of packages for a requested problem or feature to a fresh agent. It returns a succinct package recommendation or an explicit recommendation to use no package, without installations, scratch files or a detailed report.
+
+### Skill structure
+
+**Reference**: A supporting document that groups specialised rules, techniques or examples for one skill. The skill lists each reference and its loading condition directly in `SKILL.md`.
+
+**Rules**: Constraints and decision criteria that govern how an agent performs a skill. Their order carries no meaning.
+
+**Steps**: Actions that must happen in a particular order for the skill to achieve its outcome.
+
+**Completion gate**: The set of checks that must all pass before an agent can claim a skill's work is complete. A failed or unverified check leaves the work incomplete.
 
 ### Software quality
 

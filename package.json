@@ -1,16 +1,12 @@
 {
     "name": "propulsion",
     "private": true,
-    "workspaces": [
-        "skills/write-skill"
-    ],
     "scripts": {
-        "checks": "bun run lint && bun run format && bun run test && bun run validate:skills",
+        "checks": "bun run lint && bun run format && bun run test",
         "format": "oxfmt .",
         "format:check": "oxfmt --check .",
         "lint": "oxlint --no-error-on-unmatched-pattern",
-        "test": "bun test scripts",
-        "validate:skills": "bun scripts/validate-skills.js"
+        "test": "bun test scripts"
     },
     "devDependencies": {
         "oxfmt": "^0.59.0",

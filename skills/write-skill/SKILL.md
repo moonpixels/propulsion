@@ -1,26 +1,59 @@
 ---
 name: write-skill
-description: Create or refactor reusable agent skills when a recurring task needs specific methods, behaviour, or repeatable operations.
+description: Create or revise reusable agent skills. Use when capturing a recurring workflow as a skill or reviewing an existing skill for improvements.
 ---
 
 # Write skill
 
-Produce a concise skill bundle that reliably performs its **confirmed contract**. Keep it brief without weakening the method, required behaviour, or completion gate.
+## Overview
 
-## Inputs
+Write a concise skill that a fresh agent can follow without the authoring conversation.
 
-Take the recurring task or requested revision from the request. For revisions, inspect the existing bundle and its callers. Retain, rewrite, or delete instructions and resources to meet the confirmed contract.
+## References
 
-## Method
+Read each reference when its condition applies.
 
-1. **Establish the contract.** Resolve discoverable facts, then invoke [$elicit](../elicit/SKILL.md) for material user-held information and decisions. Propose inputs, outputs, triggers, scope, required behaviour, and observable completion conditions. Recognise methodologies in the user's description and check their fit. Draft only after the complete contract is confirmed.
-2. **Choose the structure.** Keep one coherent outcome per skill. Use [the template](assets/skill-template.md) with an overview, Inputs, Method, and Finish. Depart only when a section has no useful job, as in a tiny reference skill, or distinct branches need a router. Keep the purpose and completion gate explicit in either case.
-3. **Write direct instructions.** Apply [$write-prose](../write-prose/SKILL.md) to authored prose while preserving the confirmed contract and technical literals. Name the task input and where to obtain it. Include additional inputs only when they govern a concrete action or prerequisite. Remove generic context inventories. Recruit established **leading words**, such as TDD, YAGNI, and decision tree, instead of explaining familiar methods from scratch. State the required intensity and coverage. For example, “ask questions” is weaker than “relentlessly traverse every material branch”. Give defaults, consequential exceptions, and fragile sequences. Leave routine implementation choices to the agent. Prune generic advice. Keep only instructions that change execution, add missing knowledge, or make completion checkable.
-4. **Show and package.** Demonstrate important rules that allow competing interpretations. Keep short examples inline and fuller fenced examples in references. Use [writing examples](references/writing.md) to sharpen wording and [the worked examples](references/examples.md) to shape a complete bundle. Keep common essentials in the root and branch detail behind a pointer saying when to read it. Apply **DRY**: give each rule one authoritative home. Reuse tools or bundle tested scripts for repeatable mechanical work. Follow [packaging guidance](references/packaging.md), including `agents/openai.yaml`.
-5. **Validate the candidate.** Run [the packaging validator](scripts/validate-skill.js) with `bun /path/to/write-skill/scripts/validate-skill.js /path/to/candidate`. Fix defects and rerun. Follow [scenario testing](references/evaluation.md). A fresh subagent must exercise the candidate on a realistic task, including the reported regression when revising. Inspect actual questions, actions, artefacts, and stopping against the contract. Fix failures and rerun affected checks. Use [token counting](references/tokens.md) to compare plausible wordings. Prefer fewer tokens when clarity, the contract, and scenario behaviour hold. Run applicable repository checks.
+- [Packaging](references/packaging.md) before agreeing the invocation policy.
+- [Structure](references/structure.md), [writing](references/writing.md) and [examples](references/examples.md) before drafting any new or revised skill.
+- [Behavioural testing](references/evaluation.md) before designing scenarios.
 
-## Finish
+## Rules
 
-Return the destination, changes, packaging result, scenario and observed behaviour, and remaining limitations.
+Apply every relevant rule.
 
-**Done only when** the bundle matches the confirmed inputs, method, behaviour, and output, packaging passes, and scenario evidence demonstrates its completion gate. Report missing prerequisites or failed checks as blockers. Stop within the requested scope.
+- Apply the **Single Responsibility Principle**. Keep related decisions together around one outcome. Separate independently useful capabilities with their own triggers and outcomes.
+- Apply **DRY**. Give each instruction one authoritative home. Leave another skill's procedure to that skill.
+- Invoke a skill in the rule or step that needs it. Use an explicit verb and its exact frontmatter name in backticks. Supply caller-specific inputs and constraints. Require success before dependent work.
+- Bring the entire revised bundle up to the current standard. Preserve agreed behaviour, including unaffected behaviour. Freely rewrite, consolidate or delete existing material.
+
+## Steps
+
+Complete these steps in order.
+
+1. Invoke the `elicit` skill for every creation or revision. Obtain agreement on the whole before drafting or editing.
+    - For revisions, inspect the bundle and its callers. Establish what must change and what must survive.
+    - Propose established practices that fit the request and agree any variations.
+    - Confirm purpose, scope, triggers, invocation policy, prerequisites, behaviour, sequence, dependencies, outputs and observable completion conditions.
+2. Build the bundle using the [skill template](assets/skill-template.md).
+3. Review the entire bundle against the structure, writing, example and packaging standards. Apply **bidirectional requirements traceability** internally.
+    - Trace every agreed requirement to the instruction, resource or delegated skill that enforces it. Preserve its meaning, strength, scope and exceptions without relying on chat history.
+    - Trace each section, instruction, example and resource back to its requirement. Apply the **deletion test**. Keep it only if removing it would lose necessary knowledge, change required behaviour or weaken verification.
+4. Resolve all editorial findings before testing. Exercise the skill with fresh agents. After corrections, repeat the affected review and tests.
+5. Run applicable repository checks.
+
+## Output
+
+Return the following.
+
+- The skill location, changes and concise evidence from the scenarios.
+- Any unresolved requirement and the work it blocks.
+
+## Completion
+
+Every check must pass before declaring the work complete. Verify silently unless evidence is required. Correct failures or report blocked work as incomplete.
+
+- [ ] The user confirmed the intended behaviour before any draft or edit.
+- [ ] Every requirement has an authoritative home. Every retained item serves a requirement and passes the deletion test.
+- [ ] Editorial review passed before testing, including checks of metadata, links and dependencies.
+- [ ] Paired scenarios demonstrate every enforced behaviour with no unresolved failure.
+- [ ] Applicable repository checks pass on the final changes.

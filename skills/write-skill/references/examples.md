@@ -1,65 +1,94 @@
-# Worked examples
+# Choose and write examples
 
-## A complete workflow
+## Decide whether to show one
 
-This illustrative skill has a bounded output, authoritative inputs, concrete coverage, and a completion gate. Its short instructions leave implementation choices open while defining what must be accomplished. It needs no additional references or helpers.
+Identify two plausible interpretations of the rule that would produce materially different results. If the rule settles the choice on its own, omit the example.
 
-```markdown
+- For a **transformation**, show the same material before and after a change. Preserve everything outside the requested change.
+- For a **quality standard**, compare two treatments of the same facts and identify the difference that matters.
+- For a **decision boundary**, vary the condition that determines whether a technique applies. Show the correct action on each side.
+
+## Construct the comparison
+
+- Introduce each example with when it applies, what it demonstrates and what must stay true. A single sentence often suffices.
+- Isolate one distinction. Keep inputs and surrounding detail constant. Label each alternative so the intended choice is clear.
+- Use realistic, minimal material. Remove incidental names, paths and conventions an agent might copy as requirements.
+- Use a phrase inline, a fenced comparison beside the rule for exact wording or code, and a reference for substantial examples or collections.
+- Add another example only for a distinct unresolved interpretation.
+
+## Quality standard
+
+When shortening a tentative diagnosis, preserve uncertainty. Given “It is possible that the cache is stale”, prefer “The cache may be stale” over “The cache is stale”.
+
+## Decision boundary
+
+When simplifying a private wrapper, preserve any fallback it owns. These alternatives differ only in the fallback.
+
+```ts
+// Inline the pass-through at its callers.
+const displayName = (user: User) => user.name;
+```
+
+```ts
+// Keep the shared fallback in one place.
+const displayName = (user: User) => user.name ?? user.nickname;
+```
+
+## Transformation in a complete skill
+
+A copy-editing skill needs the original messages. Its example shows how to remove padding while preserving the cause, limit and recovery action. The order of the edits is immaterial.
+
+````markdown
 ---
-name: reconcile-import-schema
-description: Reconcile a CSV import with its supplied JSON schema when fields or types fail validation.
+name: shorten-error-messages
+description: Shorten user-facing error messages while preserving recovery instructions. Use when editing supplied error copy for brevity.
 ---
 
-# Reconcile an import schema
+# Shorten error messages
 
-Produce a proposed mapping and reconciliation report. Preserve the source CSV and schema. Treat declared schema fields and types as authoritative.
+## Overview
+
+Shorten each message without changing what the user knows or can do.
 
 ## Inputs
 
-Use the CSV and schema paths supplied by the caller. Locate a missing file in the stated workspace or ask for its path. Resolve an ambiguous schema version before proposing conversions.
+Resolve every prerequisite before proceeding. Ask for missing inputs and report any remaining blocker.
 
-## Method
+- Original error messages from the request or linked file.
 
-1. Read the schema's fields, types, and required status. Inspect the CSV header and values.
-2. Account for every CSV column as mapped, intentionally ignored, or unresolved. Prefer an exact declared match. Propose a renamed match only with supporting evidence.
-3. Write `mapping.json`. For each mapped column, record its schema field, any conversion rule, and how invalid values are handled. Keep ambiguous mappings unresolved.
-4. Check all rows against the proposed mapping and schema. Use an existing validator when available. Report violations with row numbers and examples.
+## Rules
 
-## Finish
+Apply every relevant rule.
 
-Return `mapping.json` and a report containing column coverage, invalid-row counts, unresolved mappings, and the validation command or method.
+- Preserve the stated cause, limits and recovery action.
+- Keep error codes and interface labels verbatim.
+- Retain an already concise message if further cuts would lose meaning.
 
-**Done only when** every CSV column is accounted for, every proposed schema field exists, and every row has been checked. If a missing input blocks validation, report that input and the dependent work.
+When trimming an upload error, keep the size limit and the action the user can take.
+
+```text
+Before: We were unable to upload your file because it exceeds 5 MB. Please choose a smaller file.
+After: Your file exceeds 5 MB. Choose a smaller file.
 ```
 
-Ship the adapter alongside it:
+## Output
+
+Return the following.
+
+- One message per input, in the original order.
+
+## Completion
+
+Every check must pass before declaring the work complete. Verify silently unless evidence is required. Correct failures or report blocked work as incomplete.
+
+- [ ] Each original has one corresponding message in the same position.
+- [ ] Each message retains the facts, recovery action, exact codes and labels.
+- [ ] Each message is shorter or further cuts would lose a fact, code, label or instruction.
+````
 
 ```yaml
 # agents/openai.yaml
 interface:
-    display_name: 'Reconcile Import Schema'
-    short_description: 'Reconcile CSV fields against a schema'
+    display_name: 'Shorten Error Messages'
+    short_description: 'Trim error copy while preserving recovery steps'
 ```
-
-A useful scenario supplies a declared field, a renamed column, an unknown column, and an invalid value beyond the first few rows. Inspect the mapping and report for complete coverage, preserved source files, and the distant invalid row. A plausible header-only mapping would fail the completion gate.
-
-## A justified tiny layout
-
-This illustrative reference skill has no ordered operations or special inputs. The purpose, rule, and stopping condition still remain explicit.
-
-```markdown
----
-name: prefer-guard-clauses
-description: Flatten nested control flow when early returns make a function easier to follow.
----
-
-# Prefer guard clauses
-
-Use guard clauses to handle exceptional cases before the main path. Preserve return values, side-effect order, and cleanup.
-
-Finish when the main path is flat and behaviour is unchanged. Keep nesting where an early return would obscure the logic or bypass cleanup.
-```
-
-## A router for distinct branches
-
-A router earns its layout when selecting a branch avoids unrelated instructions. Keep the shared purpose and final outcome explicit. For example, an import router could direct a mapping review to one reference and a failed import repair to another. Each branch must supply its own inputs, method, and completion gate. A short root that loads every branch is not a lean active path.

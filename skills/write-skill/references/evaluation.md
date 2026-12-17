@@ -1,28 +1,24 @@
-# Scenario testing
+# Test the skill
 
-Test whether the candidate performs its confirmed contract. Packaging and behavioural checks are separate completion requirements.
+Use **black-box testing**. Judge only the behaviour the skill must enforce.
 
-## Prepare
+## Define success before running
 
-Choose a realistic task with known inputs and an observable expected result. For a revision, include the behaviour that failed. Write the expected questions, actions, output, and stopping condition before running it. For prose or design, use concrete criteria from the user's brief rather than claiming an objective quality score.
+- Derive observable criteria from the confirmed requirements. Include the reported failure when fixing a regression.
+- Cover every criterion with the fewest realistic scenarios. Use **equivalence partitioning** and exercise consequential boundaries.
+- Identify the evidence needed for each criterion. Verify execution order only where required.
+- For an authoring skill, define separate criteria for the quality of the generated artefact and its use. For generated skills, include requirement coverage, section choices, precise wording, relevant terminology and examples, composition, packaging and observable completion.
 
-Give a **fresh subagent** the candidate path, task request, raw inputs, necessary tools, and a separate scratch destination. Supply the context a real caller would have, rather than the author's conclusions or expected answer. Keep writes and external actions within the scenario's authorised scope.
+## Exercise each scenario
 
-## Exercise and inspect
+1. Start two fresh agents in parallel in separate disposable workspaces. Give both the skill directly and the same request, inputs, tools and permissions. Withhold the authoring conversation, expected answers and other runs.
+2. Answer questions as the caller using the same facts in each run. Confine side effects to authorised test resources.
+3. Inspect actual questions, actions, outputs and resulting state. For generated skills, inspect each complete bundle against the editorial criteria and exercise it on realistic inputs. Verify both results independently.
 
-Have the subagent use the candidate, including resources its instructions require. For a conversational skill, answer its questions as the scenario user and continue through the completion gate. For an authoring skill, exercise the generated skill too, so a plausible draft does not substitute for the required validation.
+## Resolve discrepancies
 
-Inspect the actual questions, tool actions, artefacts, and resulting state:
-
-- Did it use the required inputs and resolve missing prerequisites before dependent work?
-- Did it apply the method and exhibit the intended behaviour?
-- Did it produce the explicit output with required coverage?
-- Did it continue while required work remained and stop at the agreed boundary?
-
-Check actual file reads when diagnosing missed references. The agent saying it followed the skill is insufficient evidence. Run deterministic checks for mechanical output contracts and changed helpers.
-
-## Repair and finish
-
-Fix the instruction, pointer, or helper responsible for a failure, then rerun the affected scenario and packaging checks. Record the scenario, observed result, and material limitations in the handoff. Keep scratch artefacts and test transcripts outside the runtime bundle.
-
-A successful scenario demonstrates that case. It does not establish universal reliability. Use additional cases when the change or a discovered failure warrants them. Comparative benchmarks and numerical scoring are not required.
+- Accept variation outside the enforced requirements.
+- Investigate each violation. Compare both runs before editing. If they disagree and the cause remains unclear, run a third independent agent under the same conditions.
+- Distinguish faulty scenarios and isolated execution errors from missing, ambiguous or conflicting instructions. Change the skill only for a diagnosed defect. A majority vote cannot clear a violation.
+- Correct the cause and rerun affected scenarios in pairs. Keep unresolved or unobserved requirements open.
+- Summarise the evidence in the handoff. Discard temporary fixtures, scenarios and transcripts after inspection.
