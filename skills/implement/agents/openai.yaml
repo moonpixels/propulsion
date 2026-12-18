@@ -1,3 +1,3 @@
 interface:
     display_name: 'Implement'
-    short_description: 'Deliver the smallest complete, reviewed code change'
+    short_description: 'Build, verify and independently review a software change'

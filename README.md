@@ -37,18 +37,18 @@ Use this with clients that discover `~/.agents/skills`. Edits in the clone are a
 
 Choose the skill for the outcome you need. Each invocation finishes its own task. You decide when to move to the next one.
 
-| Skill                                                         | Start here to…                                                                                                                                       |
-| ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [$define-product](skills/define-product/SKILL.md)             | Explore a new app idea or revisit an existing product. Establish its goals, journeys, shared requirements and feature index in `PRODUCT.md`.         |
-| [$specify-feature](skills/specify-feature/SKILL.md)           | Define one feature's behaviour, acceptance examples and consequential technical choices. Produce a specification ready for ticket planning.          |
-| [$create-tickets](skills/create-tickets/SKILL.md)             | Break requested work into small vertical slices. Create executable tickets with acceptance criteria and dependencies.                                |
-| [$implement](skills/implement/SKILL.md)                       | Deliver a ticket or another understood change. Produce a minimal local implementation with applicable checks, simplification and independent review. |
-| [$commit](skills/commit/SKILL.md)                             | Record all uncommitted branch changes in atomic Conventional Commits.                                                                                |
-| [$pull-request](skills/pull-request/SKILL.md)                 | Publish the branch for review. Commit any remaining changes, push the branch, and create or update its pull request.                                 |
-| [$review-pull-request](skills/review-pull-request/SKILL.md)   | Independently assess an existing PR against engineering standards and available requirements. Return findings for you to act on.                     |
-| [$simplify-code](skills/simplify-code/SKILL.md)               | Aggressively simplify a feature, module or codebase while preserving behaviour. Produce verified changes and a durable running report.               |
-| [$debug](skills/debug/SKILL.md)                               | Investigate a failure and establish its cause. Ask for diagnosis alone or a repair with implementation and verification.                             |
-| [$upgrade-dependencies](skills/upgrade-dependencies/SKILL.md) | Update dependencies and build or CI tooling through checked migrations. Include language or runtime upgrades when requested.                         |
+| Skill                                                         | Start here to…                                                                                                                               |
+| ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| [$define-product](skills/define-product/SKILL.md)             | Explore a new app idea or revisit an existing product. Establish its goals, journeys, shared requirements and feature index in `PRODUCT.md`. |
+| [$specify-feature](skills/specify-feature/SKILL.md)           | Define one feature's behaviour, acceptance examples and consequential technical choices. Produce a specification ready for ticket planning.  |
+| [$create-tickets](skills/create-tickets/SKILL.md)             | Break requested work into small vertical slices. Create executable tickets with acceptance criteria and dependencies.                        |
+| [$implement](skills/implement/SKILL.md)                       | Turn an agreed outcome into a working, verified and independently reviewed software change.                                                  |
+| [$commit](skills/commit/SKILL.md)                             | Record all uncommitted branch changes in atomic Conventional Commits.                                                                        |
+| [$pull-request](skills/pull-request/SKILL.md)                 | Publish the branch for review. Commit any remaining changes, push the branch, and create or update its pull request.                         |
+| [$review-pull-request](skills/review-pull-request/SKILL.md)   | Independently assess an existing PR against engineering standards and available requirements. Return findings for you to act on.             |
+| [$simplify-code](skills/simplify-code/SKILL.md)               | Aggressively simplify a feature, module or codebase while preserving behaviour. Produce verified changes and a durable running report.       |
+| [$debug](skills/debug/SKILL.md)                               | Investigate a failure and establish its cause. Ask for diagnosis alone or a repair with implementation and verification.                     |
+| [$upgrade-dependencies](skills/upgrade-dependencies/SKILL.md) | Update dependencies and build or CI tooling through checked migrations. Include language or runtime upgrades when requested.                 |
 
 ## Example workflow
 
@@ -108,21 +108,20 @@ $upgrade-dependencies in Shelf to the newest compatible stable versions
 
 Lifecycle entry points invoke these focused capabilities when needed. You can also call them directly.
 
-| Skill                                                                         | Purpose                                                                       |
-| ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| [$elicit](skills/elicit/SKILL.md)                                             | Resolve material questions and decisions through a confirmed dialogue.        |
-| [$research](skills/research/SKILL.md)                                         | Produce a durable cited research report.                                      |
-| [$select-packages](skills/select-packages/SKILL.md)                           | Delegate read-only discovery and return a succinct package recommendation.    |
-| [$modular-design](skills/modular-design/SKILL.md)                             | Keep domain responsibilities together behind simple interfaces.               |
-| [$test-design](skills/test-design/SKILL.md)                                   | Choose worthwhile regression tests and exercise real behaviour.               |
-| [$measure-code-complexity](skills/measure-code-complexity/SKILL.md)           | Measure code complexity and interpret signals that warrant attention.         |
-| [$code-cleanup](skills/code-cleanup/SKILL.md)                                 | Independently identify deletions and simplifications that preserve behaviour. |
-| [$code-review](skills/code-review/SKILL.md)                                   | Independently assess code against requirements and engineering standards.     |
-| [$maintain-agents](skills/maintain-agents/SKILL.md)                           | Keep project instructions in `AGENTS.md` concise and current.                 |
-| [$maintain-ubiquitous-language](skills/maintain-ubiquitous-language/SKILL.md) | Sharpen project terminology and maintain `GLOSSARY.md`.                       |
-| [$maintain-decision-records](skills/maintain-decision-records/SKILL.md)       | Preserve significant technical rationale and decision history.                |
-| [$write-prose](skills/write-prose/SKILL.md)                                   | Write clear, succinct UK English.                                             |
-| [$write-skill](skills/write-skill/SKILL.md)                                   | Create or refactor concise skills and verify their behaviour.                 |
+| Skill                                                                         | Purpose                                                                    |
+| ----------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| [$elicit](skills/elicit/SKILL.md)                                             | Resolve material questions and decisions through a confirmed dialogue.     |
+| [$research](skills/research/SKILL.md)                                         | Produce a durable cited research report.                                   |
+| [$select-packages](skills/select-packages/SKILL.md)                           | Delegate read-only discovery and return a succinct package recommendation. |
+| [$modular-design](skills/modular-design/SKILL.md)                             | Keep domain responsibilities together behind simple interfaces.            |
+| [$test-design](skills/test-design/SKILL.md)                                   | Choose worthwhile regression tests and exercise real behaviour.            |
+| [$refactor-code](skills/refactor-code/SKILL.md)                               | Identify code smells and simplify code while preserving behaviour.         |
+| [$code-review](skills/code-review/SKILL.md)                                   | Get an independent assessment of correctness and engineering quality.      |
+| [$maintain-agents](skills/maintain-agents/SKILL.md)                           | Keep project instructions in `AGENTS.md` concise and current.              |
+| [$maintain-ubiquitous-language](skills/maintain-ubiquitous-language/SKILL.md) | Sharpen project terminology and maintain `GLOSSARY.md`.                    |
+| [$maintain-decision-records](skills/maintain-decision-records/SKILL.md)       | Preserve significant technical rationale and decision history.             |
+| [$write-prose](skills/write-prose/SKILL.md)                                   | Write clear, succinct UK English.                                          |
+| [$write-skill](skills/write-skill/SKILL.md)                                   | Create or refactor concise skills and verify their behaviour.              |
 
 ## Sources and acknowledgements
 

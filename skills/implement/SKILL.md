@@ -1,29 +1,52 @@
 ---
 name: implement
-description: Deliver a minimal, independently reviewed code change when the user requests a software implementation or modification.
+description: Deliver a complete, verified software change. Use when asked to create or modify software, including features, fixes, configuration, tests and refactoring. Leave discussion and assessment read-only.
 ---
 
 # Implement
 
-Deliver the complete confirmed outcome with the **least justified code and complexity**. Preserve unrelated work.
+## Overview
 
-## Inputs
+Deliver the confirmed behaviour with the least code and complexity it requires. Leave affected modules easier to maintain and obtain independent review before handoff.
 
-Use the requested change or ticket and any supplied acceptance criteria. If a material user-held decision remains open, invoke the `elicit` skill and obtain confirmation before dependent work.
+## References
 
-## Method
+Read each reference when its condition applies.
 
-1. **Prepare.** Read repository documentation and official documentation for the installed packages and frameworks involved in the change. Follow their recommended APIs and patterns unless an explicit project decision requires a different approach. Before writing meaningful bespoke code for a common, reusable application capability, invoke [$select-packages](../select-packages/SKILL.md) unless a known adequate solution already covers it. Use the recommendation to install and integrate justified packages within the authorised change. Resolve material evidence gaps before dependent work. Load and apply [$modular-design](../modular-design/SKILL.md).
-2. **Implement.** Load [$test-design](../test-design/SKILL.md) and follow its applicability decision and method. Implement the confirmed change and simplify locally as it takes shape. When new tests are ineligible, use existing checks and direct verification.
-3. **Improve.** Once the change works, invoke [$measure-code-complexity](../measure-code-complexity/SKILL.md) on the changed production files, using the branch base for file selection. Pass its saved report and interpretation to [$code-cleanup](../code-cleanup/SKILL.md) with the fixed candidate and affected capability. Read the returned report file and adjudicate every candidate, including changes in related unchanged files. Resolve preservation gaps before applying accepted transformations.
-4. **Verify and review.** Run required repository checks and the complete relevant existing suite. Invoke [$code-review](../code-review/SKILL.md) on the resulting candidate with its behavioural authorities and quality evidence. Read the returned report file. Check its assessment status and coverage before resolving its findings. Refresh an incomplete or stale review before treating the candidate as independently reviewed.
+- [Verification](references/verification.md) before selecting checks or changing code.
 
-For both cleanup and review, **adjudicate each finding** against the request, actual code and documented constraints. Apply required corrections and proportionate improvements. Reject inapplicable findings with concrete evidence and record each disposition and its reason. For example, a request to add internal validation may be redundant when every supported entry already enforces that invariant at runtime. A preferred style or lower metric alone does not justify a change. Invoke the `elicit` skill to resolve material user-held decisions before applying the affected changes.
+## Rules
 
-After edits, refresh affected checks and remeasure the same selected files. Keep prior reports for caller-owned comparisons. After a material edit, repeat independent review of the revised candidate.
+Apply every relevant rule.
 
-## Finish
+- Own design, package selection, implementation, testing, simplification, verification and review decisions in the main conversation. Delegate only evidence gathering through `research` and independent assessment through `code-review`.
+- Scale work to the actual decisions and risks. Keep routine planning and engineering judgements internal. Preserve unrelated work and stop at local delivery unless separately authorised.
+- When new evidence changes the agreement or exposes a material user choice, pause affected work. Invoke the `elicit` skill again and obtain confirmation before continuing.
+- Resolve routine technical choices independently. Invoke the `research` skill for material uncertainty requiring investigation. Require sufficient evidence before dependent work.
 
-Return delivered behaviour, significant structural changes, checks, measurement and review results, finding dispositions and material limitations.
+## Steps
 
-**Done only when** the agreed outcome works, applicable checks are current, every finding has an evidence-backed disposition, and all required corrections and accepted improvements are complete. Report actual blockers precisely. Stop at the local handoff. Commit, publication, tracker updates and deployment require separate instructions.
+Complete these steps in order.
+
+1. Invoke the `elicit` skill for every change. Reuse a confirmed synthesis when it still covers the whole outcome. Otherwise obtain explicit agreement before editing. Identify the observable evidence that will establish success.
+2. Inspect project instructions, affected modules, consumers and current checks. Establish the baseline needed to distinguish regressions. What existing functionality would avoid writing and maintaining this code?
+    - Prefer suitable existing and framework-native solutions. Apply **Convention over Configuration**. Consult official documentation for installed versions before introducing or materially changing framework or dependency usage. Look for native replacements for bespoke code in scope.
+    - Invoke the `select-packages` skill before writing substantial custom code for a common capability or adopting a new package. Resolve selection before integrating a justified dependency.
+3. Invoke the `modular-design` skill for structural decisions. Invoke the `test-design` skill to assess new and existing protection in each affected module. When it is inapplicable, continue with existing checks and direct verification.
+4. Invoke the `refactor-code` skill for the affected capability before and throughout implementation. Deliver one independently verifiable behaviour at a time. Follow the testing decision for each increment, verify it and simplify while it works. Finish with the module-wide simplification pass.
+5. Run comprehensive final verification. Resolve failures in scope and refresh affected evidence after every correction. If a blocker prevents meaningful verification, report incomplete work.
+6. Invoke the `code-review` skill on the resulting change with the confirmed synthesis, scope, project constraints and verification evidence. Require a current independent assessment. Evaluate every finding against the code and agreement. Apply justified corrections, reject unsupported or disproportionate suggestions for a concrete reason and investigate uncertainty. Repeat verification after edits and repeat independent review after material changes.
+
+## Output
+
+Return the following.
+
+- Briefly state the outcome, verification and independent review result. Mention significant decisions, unrelated failures, blockers and material limitations where applicable. One sentence can suffice. Omit routine process details and finding logs.
+
+## Completion
+
+Every check must pass before declaring the work complete. Verify silently unless evidence is required. Correct failures or report blocked work as incomplete.
+
+- [ ] The final behaviour matches the complete confirmed agreement, including any revised decisions.
+- [ ] Affected modules and tests were inspected for simplifications and all justified changes verified. No introduced or in-module failure remains. Unrelated failures are evidenced and disclosed.
+- [ ] Current evidence establishes the outcome. Independent review covers the delivered behaviour and design. Every finding is resolved.

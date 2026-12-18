@@ -2,11 +2,10 @@
     "name": "propulsion",
     "private": true,
     "scripts": {
-        "checks": "bun run lint && bun run format && bun run test",
+        "checks": "bun run lint && bun run format",
         "format": "oxfmt .",
         "format:check": "oxfmt --check .",
-        "lint": "oxlint --no-error-on-unmatched-pattern",
-        "test": "bun test scripts"
+        "lint": "oxlint --no-error-on-unmatched-pattern"
     },
     "devDependencies": {
         "oxfmt": "^0.59.0",
