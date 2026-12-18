@@ -1,3 +1,5 @@
 interface:
     display_name: 'Define Product'
-    short_description: 'Discover product scope and high-level features'
+    short_description: 'Shape your idea into a product or refine what it should do'
+policy:
+    allow_implicit_invocation: false

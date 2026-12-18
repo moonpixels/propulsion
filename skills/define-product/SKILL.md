@@ -1,26 +1,48 @@
 ---
 name: define-product
-description: Define and document a whole software product when an idea or existing product needs discovery and definition.
+description: Define a software product and document its intended behaviour in PRODUCT.md. Use when developing a rough idea, defining an existing product or revising what it should do.
+disable-model-invocation: true
 ---
 
 # Define product
 
-Produce a confirmed `PRODUCT.md` with whole-product intent, system-wide requirements and a high-level feature index. Use **discovery** and **story mapping** to establish breadth before deepening individual features.
+## Overview
 
-## Inputs
+Define the whole product so a fresh agent can build it without the discovery conversation. Leave prioritisation, release planning, technical design and implementation to subsequent work.
 
-Take the idea, product or requested revision from the request and its supplied context. Read relevant project guidance and linked authorities. For an existing product, inspect representative journeys and contracts. Preserve unrelated confirmed content, identifiers and specification links.
+## References
 
-## Method
+Read each reference when its condition applies.
 
-1. **Prepare discovery.** Read [discovery guidance](references/discovery.md) and [the product template](assets/product-template.md) before mapping the decision tree. Treat the starting idea as a hypothesis to explore, not a complete feature list. Resolve discoverable facts through inspection or [$research](../research/SKILL.md).
-2. **Elicit the whole product.** Invoke the `elicit` skill for product needs, journeys, missing features and shared constraints, using the discovery guidance. Keep detailed feature rules and internal implementation for later stages.
-3. **Build the feature index.** Give each feature a stable ID, name, brief outcome and boundary, and specification field. Leave new specification fields blank. Connect features to journeys and goals. Account for every agreed need through a feature, shared requirement or explicit exclusion, and justify every indexed feature. Preserve existing IDs and use `FEAT-*` for new entries unless a convention already exists.
-4. **Check the foundation.** Check journey coverage, the feature index and shared requirements. Record the scope and consequence of detail reserved for feature specification. Supply this complete foundation to the active dialogue for confirmation.
-5. **Write and check.** Invoke [$write-prose](../write-prose/SKILL.md) with the confirmed foundation, evidence and template. Write root `PRODUCT.md`. Distinguish confirmed intent, observed facts and unresolved assumptions. Link glossary, rationale and research in their authoritative homes. Re-read for fidelity, feature coverage, consistent identifiers and intact specification links.
+- [Product discovery](references/discovery.md) before exploring the idea or change.
+- [Product document](references/product-document.md) before checking coverage for confirmation.
 
-## Finish
+## Rules
 
-Return the document path, coverage checked and material limitations. Stop after product definition.
+Apply every relevant rule.
 
-**Done only when** elicitation is complete and the saved document faithfully records its journeys, feature index and system-wide requirements. Report any unmet prerequisite and its dependent work. Leave feature specifications, ticket planning and implementation to subsequent requests.
+- When external evidence could materially inform a decision, invoke the `research` skill with the question and relevant context. Investigate competing products, user feedback, existing solutions or domain constraints as applicable. Use the findings before settling the decision.
+- On revision, trace the change through the whole product. Reopen affected decisions and preserve unaffected agreements.
+
+## Steps
+
+Complete these steps in order.
+
+1. Inspect existing product guidance and `PRODUCT.md` where available. For an existing product, trace representative journeys through the code, tests and public contracts. Distinguish observed behaviour from intended behaviour. Surface discrepancies.
+2. Invoke the `elicit` skill with the idea or change, evidence and discovery guidance. Resolve every material product decision. Before asking for confirmation, test the whole definition for coverage and completeness against both references.
+3. After explicit confirmation of the whole, invoke the `write-prose` skill with the confirmed definition, evidence, document guidance and [product template](assets/product-template.md). Write for the user and a fresh implementing agent. If a missing decision emerges, return to step 2.
+4. Save the verified prose to the project root as `PRODUCT.md`. Reread it against the confirmed definition and check coverage in both directions.
+
+## Output
+
+Return the following.
+
+- The document path, what was defined or changed and any material limitations.
+
+## Completion
+
+Every check must pass before declaring the work complete. Verify silently unless evidence is required. Correct failures or report blocked work as incomplete.
+
+- [ ] The user confirmed the whole definition before writing, including informed acceptance of each material unvalidated assumption.
+- [ ] Every need, journey, feature and shared requirement is accounted for. No contradiction or missing product decision remains.
+- [ ] The saved `PRODUCT.md` matches the confirmed definition, including affected behaviour, unaffected agreements and scope boundaries.
