@@ -1,26 +1,50 @@
 ---
 name: select-packages
-description: Recommend packages when a common, reusable application capability could otherwise require meaningful bespoke code.
+description: Choose a suitable package or establish why no new dependency is needed. Use when recommending, comparing, validating or replacing packages or when a common problem would require substantial custom code to build or maintain. Exclude routine dependency upgrades.
 ---
 
 # Select packages
 
-Delegate **read-only package selection** to a fresh agent. Return a succinct recommendation that avoids unnecessary owned code and dependency burden. Keep candidate research outside the caller's context.
+## Overview
 
-If explicitly assigned as the selector, follow [candidate evaluation](references/selection.md) directly without further delegation.
+Choose the established solution that meets the project's needs with the least ongoing maintenance burden.
 
-## Inputs
+## References
 
-Take the problem or feature, required behaviour and project constraints from the request or caller handoff. A known adequate project, framework or native capability needs no new search. Routine edits, trivial helpers and project-specific business rules usually do not warrant invocation.
+Read each reference when its condition applies.
 
-## Method
+- [Candidate evaluation](references/evaluation.md) before requesting evidence for any package.
 
-1. **Brief fresh.** Give a fresh agent this skill's path, the requirement, relevant project paths, constraints and source access. Use fresh context rather than inheriting the conversation. Authorise only read-only inspection and browsing. Request the recommendation defined below, with no report or scratch files.
-2. **Keep the boundary.** The selector owns discovery, evaluation and source verification. Relay material user-held questions through the caller. Continue independent work where possible, then wait for the result before dependent implementation.
-3. **Check the handoff.** Require a clear recommendation tied to the requirement, with canonical links and any material limitation. Return unsupported claims or missing coverage to the selector. Leave installation, integration and behaviour verification to the caller.
+## Rules
 
-## Finish
+Apply every relevant rule.
 
-Return one short bullet per recommended package, with its name, canonical link and requirement-specific reason, or `No packages recommended.` with a brief reason. Add only material caveats or evidence gaps. Omit implementation instructions, supporting-link inventories, candidate catalogues and research narratives.
+- Work read-only. Leave installation, integration and behavioural verification to the caller.
+- Prefer existing capabilities, then first-party framework or platform packages, then established third-party packages, then bespoke code. Explore alternatives when they could materially improve the outcome.
+- For trivial helpers and project-specific rules, prefer a simple local solution over adding a dependency.
+- If the user has chosen a package, validate it first. Reopen selection only if a material concern emerges.
 
-**Done only when** the fresh agent has completed candidate evaluation and returned a supported succinct recommendation, or identified the exact missing evidence or constraint preventing one. An incomplete search cannot establish that no suitable package exists.
+## Steps
+
+Complete these steps in order.
+
+1. Establish required behaviour and decisive edge cases. Inspect project guidance, code, manifests and lockfiles for constraints and existing solutions. Check the runtime and framework. Stop if an existing or simple local solution suffices and no explicit package request remains.
+2. Invoke the `research` skill to discover credible candidates or investigate a specified choice. Supply the requirements, constraints and evaluation criteria. Request current, version-specific evidence for each shortlisted package.
+3. Evaluate each candidate yourself against the project. Invoke the `research` skill again to close material evidence gaps or find alternatives when validation fails. Stop when further investigation is unlikely to change the decision.
+4. Resolve technical trade-offs independently. If the choice hinges on an unknown user preference with materially different consequences, explain the viable options, recommend one where justified and ask the user to decide before proceeding.
+
+## Output
+
+Return the following.
+
+- Give the package name, canonical link, requirement-specific reason and any material version constraint or caveat. Include multiple packages only for complementary needs.
+- If no new dependency is justified, briefly explain why.
+- If evidence remains insufficient, identify the exact gap and the decision it blocks. An incomplete search cannot rule out suitable packages.
+
+## Completion
+
+Every check must pass before declaring the work complete. Verify silently unless evidence is required. Correct failures or report blocked work as incomplete.
+
+- [ ] The choice accounts for existing capabilities and the cost of owning the alternative.
+- [ ] Every shortlisted package was assessed against every criterion. No material incompatibility, evidence gap or unresolved user decision undermines the recommendation.
+- [ ] The caller received a concise, supported decision without changes to files, dependencies or external state.

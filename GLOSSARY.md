@@ -22,7 +22,7 @@
 
 **Duplicated procedure**: A composing skill or supporting resource repeats execution rules owned by a skill it delegates to. Caller-specific inputs, sequencing, authority boundaries and outcome checks define composition rather than duplicated procedure.
 
-**Package selection**: A supporting capability that delegates read-only discovery and evaluation of packages for a requested problem or feature to a fresh agent. It returns a succinct package recommendation or an explicit recommendation to use no package, without installations, scratch files or a detailed report.
+**Package selection**: A read-only decision about which package, if any, suits a project need. The calling agent delegates discovery to `research` and evaluates the candidates itself.
 
 ### Skill structure
 
