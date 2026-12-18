@@ -1,27 +1,52 @@
 ---
 name: modular-design
-description: Design simple interfaces over deep modules when a code change creates or alters ownership, domain rules, or dependencies.
+description: Design cohesive modules with simple interfaces. Use when assigning responsibilities, changing domain rules or dependencies, or assessing architecture and public contracts.
 ---
 
 # Modular design
 
-Give callers a simple contract that hides substantial domain knowledge. Choose the smallest coherent design that satisfies the confirmed behaviour. **Information hiding** and **deep modules** reduce the code and context callers need.
+## Overview
 
-## Inputs
+Keep each business decision local to its owner. Give callers the smallest contract that expresses a complete operation.
 
-Start from the confirmed requirements and affected interfaces. Inspect their owners and consumers. Existing code shows current structure, not a requirement to preserve it. A module can be a function, object or feature. Its interface includes inputs, outcomes, errors, effects, ordering and invariants callers must understand.
+## References
 
-## Method
+Read each reference when its condition applies.
 
-1. **Start with the caller.** Write realistic usage before choosing signatures or classes. State what the caller needs to accomplish and observe. Read [design examples](references/design-examples.md) when introducing an interface or judging whether a boundary hides enough knowledge.
-2. **Choose one owner per decision.** Put each rule, representation, state and sequence with the capability that owns it. Callers ask that owner for derived facts or complete operations. Repeated eligibility checks across consumers belong in the domain owner. Group code that changes for the same reason. Separate independent responsibilities.
-3. **Design a deep module.** Keep the public contract small and cohesive. Hide storage layouts, vendor protocols and internal stages. `reservation.confirm(command)` can own the transition and effect ordering. Separate public `validate`, `markConfirmed`, `save` and `publish` operations make callers learn that sequence. Depth means knowledge hidden, not a long call chain or a large class.
-4. **Earn every abstraction.** Keep direct local code when it is already clear. Add a boundary for substantial hidden knowledge, real variation or an existing external dependency. Apply **YAGNI**. A language interface, class, factory or separate file must remove more caller burden than it adds. Read [design techniques](references/techniques.md) for a concrete dependency, invariant, state or ownership problem.
-5. **Design it twice for material choices.** For a consequential new or changed public interface, owner or dependency direction, compare two viable shapes. Show caller usage, hidden decisions and how an evidenced change propagates through each. Choose the smaller coherent contract. A routine change inside an established owner needs no design ceremony.
-6. **Trace locality.** Walk a plausible requirement change through the owner and its consumers. Revise designs that repeat a decision, expose internals or require callers to coordinate hidden stages. Use [refactoring and deletion techniques](../code-cleanup/references/refactorings.md) when reshaping existing code. Invoke [$code-cleanup](../code-cleanup/SKILL.md) when an independent cleanup review is needed.
+- [Design examples](references/design-examples.md) when choosing owners, public operations or file boundaries.
+- [Design techniques](references/techniques.md) when assessing dependencies, state, invariants or alternative designs.
 
-## Finish
+## Rules
 
-Return the chosen owner, caller contract, hidden decisions and locality trace. Include a material alternative and trade-off when step 5 applies. Leave implementation and independent review to the caller.
+Apply every relevant rule.
 
-**Done only when** the confirmed behaviour has coherent ownership, callers need no avoidable internal knowledge, and each new abstraction earns its cost. Report unresolved contractual or structural decisions before dependent implementation.
+- For requested edits outside an active implementation, invoke the `implement` skill with the requested outcome. During assessment or review, work read-only.
+- Apply **Evolutionary Design**. Follow explicit project constraints and idiomatic framework conventions. Improve poor local precedent within the affected capability. Migrate necessary consumers without reorganising unrelated modules.
+- Apply the **Single Responsibility Principle** and **High Cohesion**. Group by domain capability. Give independently changing decisions separate owners. Keep supporting types, helpers and rules near their use through **Locality of Behaviour**.
+- Use **Information Hiding** and **Deep Modules**. Keep delivery code thin. Hide representations, protocols and sequencing behind complete operations. Preserve **Low Coupling** through public contracts.
+- Prefer small files and functions. Apply **Separation of Concerns** to files and a **Single Level of Abstraction** within functions. Simplify before splitting. Would a split reduce what readers must understand at once or increase the places they must look?
+- Apply **DRY** to knowledge. Would both occurrences necessarily change for the same reason? Keep independent policies separate even when today's values coincide. **Avoid Hasty Abstractions (AHA)**.
+- Apply **KISS** and **YAGNI**. Require an abstraction to hide knowledge, protect an invariant, isolate a dependency or own real variation. Apply the **deletion test**. Would complexity disappear or spill into callers?
+- Use **Intention-Revealing Names** and the project's **Ubiquitous Language**. Omit context already supplied by the owner. Prefer **self-documenting code**. Retain required documentation and comments explaining non-obvious constraints, reasoning or trade-offs.
+
+## Steps
+
+Complete these steps in order.
+
+1. Trace realistic caller usage through owners and consumers. Establish required inputs, outcomes, errors, effects, ordering and invariants.
+2. For consequential changes to boundaries, interfaces, ownership, representations or dependencies, **Design It Twice**. Compare two viable designs internally on caller burden, hidden knowledge, locality of change and implementation cost. Surface only material user decisions.
+3. Walk a plausible rule change through the chosen design. Which unrelated parts of the application need to know? Remove avoidable coordination and leaked knowledge.
+
+## Output
+
+Return the following.
+
+- For a design request, give the proposed owner, caller contract and why changes stay local. For an assessment, identify concrete problems and focused remedies. During implementation, apply the design directly.
+
+## Completion
+
+Every check must pass before declaring the work complete. Verify silently unless evidence is required. Correct failures or report blocked work as incomplete.
+
+- [ ] Each affected decision has a coherent owner. Callers can use it without coordinating internal stages.
+- [ ] Consequential choices considered two viable designs. Each retained abstraction and split reduces a demonstrated burden.
+- [ ] The design localises rule changes and respects domain vocabulary, project constraints and scope.

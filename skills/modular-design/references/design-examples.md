@@ -1,87 +1,47 @@
-# Design examples
+# Boundaries and callers
 
-These original examples show how to reduce caller knowledge. Judge the entire contract, including effects and failures. Shorter code that conceals a needed guarantee is not a better interface.
+Adapt the JavaScript examples to the project's idioms.
 
-## Ask the owner for a fact
+## Give a capability a complete operation
 
-Delivery quotes and warehouse labels both need the order's total weight. Each currently knows the order's storage layout and weight calculation.
+When a request and a background import can both replace an avatar, keep HTTP validation and response mapping in the handler. Put image preparation, storage and safe replacement in the avatar module.
 
-```ts
-// Before, repeated in both consumers.
-const grams = order.rows.reduce(
-    (sum, row) => sum + row.product.shipping.grams * row.quantity,
-    0,
-);
+```js
+// Before, each caller must know the sequence.
+const image = await cropAndEncode(file);
+const path = await storeImage(userId, image);
+const previous = await replacePath(userId, path);
+await scheduleCleanup(userId, previous);
 
-// After, each consumer asks the order.
-const grams = order.totalWeightGrams();
+// After, both callers rely on the same replacement contract.
+await avatars.replace(userId, file);
 ```
 
-The order owns quantities and product weights, so it owns this derived fact. Its private implementation can change without edits to delivery or labels. Keep the delivery provider's size limit in delivery policy. Moving that independent rule into the order would mix ownership.
+Specify who owns compensation if the database write fails. Keep the current-path check in the deletion job because another upload can reuse a file before the job runs. The caller should only need to know which failures leave the old avatar active.
 
-## Complete the operation behind the interface
+## Split by responsibility
 
-A reservation must validate availability, transition state, commit it, then publish confirmation. Consumers currently repeat the sequence.
+For this capability, group replacement and removal together. Give image conversion and the queued deletion job their own files when they have distinct reasons to change. Keep conversion options and private helpers beside the conversion code. A new encoder should leave request handling and deletion untouched.
 
-```ts
-// Before.
-reservation.checkAvailability(command);
-reservation.markConfirmed(command);
-await reservation.save();
-await reservation.publishConfirmation();
+Keep a short sequence of decode, crop and encode calls together at one level. If pixel arithmetic obscures that sequence, extract the calculation locally. A directory per operation would scatter one responsibility.
 
-// After.
-const outcome = await reservation.confirm(command);
+## Separate coincident policies
+
+When cancellation and rescheduling have independent notice periods, a shared `canModify` couples two decisions. Preserve equality at the boundary.
+
+```js
+// Before, both callers consult one accidental policy.
+const canModify = (hours) => hours >= 24;
+
+// After, each policy can change independently.
+const canCancel = (hours) => hours >= 24;
+const canReschedule = (hours) => hours >= 24;
 ```
 
-Define the outcome and failure contract, including what happens if publication fails after commitment. The reservation capability owns sequencing. The caller handles the documented outcome. Keep lower-level operations public only when supported consumers independently need their contracts. A one-line wrapper that forwards `confirm` unchanged would hide no additional decision.
+If a contract mandates one notice period for every modification, give that decision one owner instead.
 
-## Translate a vendor at the boundary
+## Name the domain operation
 
-Checkout currently interprets the payment provider's statuses and optional wire fields.
+Within `accounts`, prefer `accounts.register(input)` to `accounts.registerAccount(input)`. Keep the resource in `accounts.issueToken(input)` because the verb alone loses meaning.
 
-```ts
-// Before, checkout knows the provider protocol.
-const response = await sdk.createPaymentIntent(providerPayload);
-if (response.status === 'requires_action') {
-    return { kind: 'challenge', url: response.next_action.redirect_to_url.url };
-}
-
-// After, checkout knows its own payment contract.
-const outcome = await payments.authorise({ orderId, amount, currency });
-if (outcome.kind === 'challenge')
-    return { kind: 'challenge', url: outcome.url };
-```
-
-The payment module owns payload construction, provider statuses and error translation. Its domain outcomes must represent real success, rejection and challenge states. One concrete adapter can do this. A generic provider registry, factory and interface per SDK method add machinery without hiding more knowledge. Keep an adapter even with one consumer when it isolates this substantial protocol.
-
-## Encode the invariant in the representation
-
-A completion flag and optional timestamp require callers to reason about combinations that should never exist.
-
-```ts
-// Before.
-type Work = { completed: boolean; completedAt?: Date };
-
-// After.
-type Work = { kind: 'open' } | { kind: 'complete'; completedAt: Date };
-```
-
-The new model removes the contradictory completed-without-time state. When the timestamp alone expresses the contract, use `completedAt: Date | null` and derive completion instead. Keep a plain list for summation because an empty list sums to zero. Introducing a non-empty list type there would solve no partial operation.
-
-## Choose ownership before file count
-
-`InvoiceLoader`, `InvoiceValidator` and `InvoiceFormatter` all know one invoice grammar. A grammar change requires all three files and their pass-through interfaces. A single invoice module with private parsing helpers can hide that knowledge behind `readInvoice(bytes)`.
-
-Conversely, a billing module that mixes invoice grammar with a carrier's delivery protocol has two independent reasons to change. Give the carrier translation its own contract. Splitting by a real decision removes unrelated knowledge. Splitting each parsing phase into a class merely spreads one decision.
-
-## Compare viable designs
-
-Checkout needs quotes from one current carrier. Both designs must hide its wire format.
-
-| Design                                 | Caller contract              | What it hides                                        | When it earns its cost                                                                           |
-| -------------------------------------- | ---------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| Concrete `DeliveryQuotes` module       | `quote(destination, parcel)` | Carrier protocol and failure mapping                 | One current integration with a replaceable composition point                                     |
-| Checkout-owned quote port plus adapter | The same domain operation    | Protocol plus independence from the concrete adapter | Real isolated execution, concurrent implementations or an active migration requires substitution |
-
-Trace a change to the carrier's response format. It should affect the adapter alone in both shapes. The port wins only when the extra dependency boundary serves a current requirement. A possible second carrier someday does not earn it.
+When deleting a file, remove narration such as “Check the current path”. Retain “A queued deletion may run after the user reselects this file.”
