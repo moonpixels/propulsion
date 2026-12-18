@@ -114,7 +114,7 @@ Lifecycle entry points invoke these focused capabilities when needed. You can al
 | [$research](skills/research/SKILL.md)                                         | Produce a durable cited research report.                                      |
 | [$select-packages](skills/select-packages/SKILL.md)                           | Delegate read-only discovery and return a succinct package recommendation.    |
 | [$modular-design](skills/modular-design/SKILL.md)                             | Keep domain responsibilities together behind simple interfaces.               |
-| [$test-design](skills/test-design/SKILL.md)                                   | Design minimal tests for observable behaviour.                                |
+| [$test-design](skills/test-design/SKILL.md)                                   | Choose worthwhile regression tests and exercise real behaviour.               |
 | [$measure-code-complexity](skills/measure-code-complexity/SKILL.md)           | Measure code complexity and interpret signals that warrant attention.         |
 | [$code-cleanup](skills/code-cleanup/SKILL.md)                                 | Independently identify deletions and simplifications that preserve behaviour. |
 | [$code-review](skills/code-review/SKILL.md)                                   | Independently assess code against requirements and engineering standards.     |
