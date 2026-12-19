@@ -1,9 +1,9 @@
 # Improvement checkpoint
 
-- Repository, branch, initial revision and existing work:
+- Repository, branch and clean baseline revision:
 - Scope, exclusions, constraints, decisions and external limits:
-- Clean baseline revision, checks, failures and measurement conditions:
-- Last verified revision and improvement commits:
+- Baseline checks, failures and measurement conditions:
+- Last verified revision, improvement commits and dependencies:
 - Active operation, starting state, owned edits and recovery:
 - Next action or stopping reason:
 

@@ -60,7 +60,7 @@
 
 **Checkpoint** — A temporary record outside the repository that lets the agent resume an improvement run. It captures the last verified state, rejected ideas and work still to do.
 
-**Improvement commit** — A local commit for one verified, independently reviewed change that can be reverted on its own. Any initial commit of outstanding work is separate.
+**Improvement commit** — A local commit for one verified, independently reviewed change. It's designed to be reversible on its own, though later changes may depend on it.
 
 **Theoretical saturation** — The point at which the combined result passes verification and the whole scope has been examined. Both the agent and the independent reviewer find no worthwhile improvements left to pursue.
 
