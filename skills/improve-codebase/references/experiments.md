@@ -22,6 +22,6 @@ For a list of 100 orders, replacing 101 queries with two establishes fewer queri
 
 ## Learn from failure
 
-Invoke the `debug` skill for unexplained failures. If a trial or delivery fails, undo only that attempt's edits, including generated files. Confirm the previous behaviour and working state. Preserve concurrent work. If recovery is uncertain, stop before further changes.
+If a trial or delivery fails, undo only that attempt's edits, including generated files. Confirm the previous behaviour and working state. Preserve concurrent work. If recovery is uncertain, stop before further changes.
 
 Record what contradicted the prediction. What new evidence makes another attempt worthwhile? Retire disproved or disproportionate approaches. Keep promising but untestable changes open with the missing evidence. Never commit an unsuccessful experiment to clear the tree.
