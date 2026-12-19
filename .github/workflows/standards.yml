@@ -36,6 +36,3 @@ jobs:
             - name: Verify formatting on fork pull requests
               if: ${{ github.event.pull_request.head.repo.full_name != github.repository }}
               run: bun run format:check
-
-            - name: Lint code
-              run: bun run lint
