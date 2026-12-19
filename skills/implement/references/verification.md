@@ -25,7 +25,9 @@ An export now finishes within a longer timeout. If the diagnosis predicted elimi
 
 ## Resolve failures by ownership
 
-Investigate unexpected failures. Repair introduced failures wherever they occur. For general implementation work, also fix existing failures in affected modules. For a targeted repair, limit pre-existing fixes to the diagnosed defect across modules. Preserve the intended behaviour and the strength of tests and quality checks.
+Investigate unexpected failures. Repair introduced regressions wherever they occur. Preserve intended behaviour and the strength of tests and quality checks.
+
+For general implementation, fix existing failures in affected modules. A narrower brief takes precedence. Keep refactors behaviour-preserving and targeted repairs limited to the diagnosed defect across modules. Return separate defects to the caller for independent resolution.
 
 Verify unrelated failures against the baseline or an isolated comparison where needed. Leave them untouched and flag them to the user. A previously failing unrelated check need not block a verified change. If it prevents the relevant suite from running, or a required outcome remains unverified, state exactly what is blocked and leave the work incomplete.
 

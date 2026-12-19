@@ -22,7 +22,7 @@ Apply every relevant rule.
 - Own design, package selection, implementation, testing, simplification, verification and review decisions in the main conversation. Delegate only evidence gathering through `research` and independent assessment through `code-review`.
 - Scale work to the actual decisions and risks. Keep routine planning and engineering judgements internal. Preserve unrelated work and stop at local delivery unless separately authorised.
 - Invoke the `debug` skill for every unexplained failure, whether reported or encountered during delivery. Require a supported diagnosis before repair. Keep this implementation active and reuse the diagnosis while its evidence holds.
-- Correct the cause at its owner across every confirmed occurrence. Flag separate defects outside the agreed scope.
+- Correct the cause at its owner across every confirmed occurrence. Respect the caller's scope for opportunistic improvements and pre-existing defects.
 - When new evidence changes the agreement or exposes a material user choice, pause affected work. Invoke the `elicit` skill and obtain confirmation before continuing.
 - Resolve routine technical choices independently. Invoke the `research` skill for material uncertainty requiring investigation. Require sufficient evidence before dependent work.
 
