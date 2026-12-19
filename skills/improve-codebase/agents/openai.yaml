@@ -1,0 +1,6 @@
+interface:
+    display_name: 'Improve Codebase'
+    short_description: 'Simplify code, fix bugs and improve performance in local commits'
+
+policy:
+    allow_implicit_invocation: false
