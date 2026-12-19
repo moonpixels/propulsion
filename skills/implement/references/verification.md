@@ -4,7 +4,16 @@ What observable evidence demonstrates that the agreed behaviour works and existi
 
 ## Establish the baseline
 
-Inspect relevant test commands, project checks, CI and working changes. Record enough of the initial state to attribute failures and preserve concurrent edits. Run a focused baseline where the existing outcome, risk or likely failures warrant it. For a repair, capture the original failure and repeat the same check after implementation.
+Inspect relevant test commands, project checks, CI and working changes. Record enough of the initial state to attribute failures and preserve concurrent edits. Run a focused baseline where the existing outcome, risk or likely failures warrant it.
+
+## Verify a repair
+
+- Carry forward the original failure, conditions and predicted observations from diagnosis. After the final change, replay the full case under equivalent conditions. Check both the responsible operation and the outcome for every affected path.
+- For intermittent or performance failures, repeat comparable runs. Compare failure rates or measurement distributions and account for variation.
+- If replay is impractical, exercise the closest faithful alternative. State precisely what it establishes and what remains unverified. Leave the repair incomplete if the evidence cannot establish the correction.
+- If results contradict the diagnosis, undo only the unsupported changes from this attempt. Preserve valid regression protection and unrelated work. Resume the `debug` skill with the new evidence before another repair.
+
+An export now finishes within a longer timeout. If the diagnosis predicted elimination of repeated queries, check the query count and complete output under the original workload. A timeout increase alone leaves the cause intact.
 
 ## Use progressive verification
 
@@ -16,7 +25,7 @@ Inspect relevant test commands, project checks, CI and working changes. Record e
 
 ## Resolve failures by ownership
 
-Investigate every failure. Repair introduced failures wherever they occur and existing failures in affected modules. Preserve the intended behaviour and the strength of tests and quality checks. Resolve material intent changes with the user before proceeding.
+Investigate unexpected failures. Repair introduced failures wherever they occur. For general implementation work, also fix existing failures in affected modules. For a targeted repair, limit pre-existing fixes to the diagnosed defect across modules. Preserve the intended behaviour and the strength of tests and quality checks.
 
 Verify unrelated failures against the baseline or an isolated comparison where needed. Leave them untouched and flag them to the user. A previously failing unrelated check need not block a verified change. If it prevents the relevant suite from running, or a required outcome remains unverified, state exactly what is blocked and leave the work incomplete.
 

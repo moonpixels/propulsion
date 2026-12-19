@@ -21,6 +21,8 @@ Apply every relevant rule.
 
 - Own design, package selection, implementation, testing, simplification, verification and review decisions in the main conversation. Delegate only evidence gathering through `research` and independent assessment through `code-review`.
 - Scale work to the actual decisions and risks. Keep routine planning and engineering judgements internal. Preserve unrelated work and stop at local delivery unless separately authorised.
+- Invoke the `debug` skill for every unexplained failure, whether reported or encountered during delivery. Require a supported diagnosis before repair. Keep this implementation active and reuse the diagnosis while its evidence holds.
+- Correct the cause at its owner across every confirmed occurrence. Flag separate defects outside the agreed scope.
 - When new evidence changes the agreement or exposes a material user choice, pause affected work. Invoke the `elicit` skill again and obtain confirmation before continuing.
 - Resolve routine technical choices independently. Invoke the `research` skill for material uncertainty requiring investigation. Require sufficient evidence before dependent work.
 
@@ -41,12 +43,12 @@ Complete these steps in order.
 
 Return the following.
 
-- Briefly state the outcome, verification and independent review result. Mention significant decisions, unrelated failures, blockers and material limitations where applicable. One sentence can suffice. Omit routine process details and finding logs.
+- Briefly state the outcome, verification and independent review result. For repairs include the cause and decisive evidence. Mention significant decisions, unrelated failures, blockers and material limitations where applicable. Omit routine process details and finding logs.
 
 ## Completion
 
 Every check must pass before declaring the work complete. Verify silently unless evidence is required. Correct failures or report blocked work as incomplete.
 
 - [ ] The final behaviour matches the complete confirmed agreement, including any revised decisions.
-- [ ] Affected modules and tests were inspected for simplifications and all justified changes verified. No introduced or in-module failure remains. Unrelated failures are evidenced and disclosed.
+- [ ] Affected modules and tests were inspected for simplifications and all justified changes verified. No introduced or in-scope failure remains. Unrelated failures are evidenced and disclosed.
 - [ ] Current evidence establishes the outcome. Independent review covers the delivered behaviour and design. Every finding is resolved.

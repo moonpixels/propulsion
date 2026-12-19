@@ -1,39 +1,61 @@
 ---
 name: debug
-description: Investigate software defects systematically when reported behaviour, tests, builds, integrations or performance fail their intended contract.
+description: Establish why software fails and how to verify a repair. Use when investigating unexpected behaviour, unexplained test or build failures, regressions, intermittent faults or performance problems.
 ---
 
-# Systematic debugging
+# Debug
 
-Establish a supported causal mechanism before repairing a defect. Use **systematic debugging**, from root cause investigation through pattern analysis and hypothesis testing to implementation with verification. Prefer the smallest causal repair, including deletion.
+## Overview
 
-## Inputs
+Establish how the trigger produces the reported failure before attempting a repair. Follow the cause across module boundaries to every affected behaviour.
 
-Take the defect and diagnosis or repair intent from the request. Inspect the affected code and failure evidence. Requirements and documented contracts govern intended behaviour. Code and runtime observations establish actual behaviour. If inspection leaves a material question for the user, invoke the `elicit` skill and obtain confirmation before dependent work.
+## References
 
-Preserve unrelated work and original failure evidence. Keep production and external systems read-only. Protect secrets and unnecessary personal data in probes, captures and reports.
+Read each reference when its condition applies.
 
-Create a unique Markdown **causal record** in the OS temporary directory for every investigation, or resume the supplied record. Keep its absolute path available. On resumption, read it and referenced evidence, then recheck relevant code and environment for drift before relying on prior conclusions.
+- [Investigation](references/investigation-and-patterns.md) when the failure is hard to identify or its origin is unclear.
+- [Hypothesis testing](references/hypothesis-experiments.md) when choosing between explanations, designing an intervention or reconsidering a failed prediction.
+- [Failure isolation](references/reduction-and-bisection.md) for large inputs, long sequences or regressions between known states.
+- [Intermittent failures](references/nondeterministic-concurrent.md) when timing, order, randomness or shared state matters.
+- [Performance and resources](references/performance-resource.md) for latency, throughput, resource use or cost.
+- [Distributed systems](references/distributed-systems.md) when work crosses process, service or queue boundaries.
+- [Environment and configuration](references/environment.md) when behaviour varies by environment, build, configuration or dependency.
+- [Defect scope](references/scope.md) when tracing affected consumers, variants or competing owners of a rule.
 
-## Method
+## Rules
 
-1. **Investigate the root cause.** Read [investigation and patterns](references/investigation-and-patterns.md). Read the actual errors and relevant traces. Establish an exact failure signal through a test, command, capture, safe observation or measured rate. Record its invocation or provenance, inputs, relevant environment, expected and observed results, and fidelity limits. Run it before repair when safe. Preserve the original unminimised scenario. Trace the failing path and bad state backwards to the first broken invariant. Inspect relevant code, dependency, configuration and state changes. If evidence cannot distinguish the reported defect, gather the missing observation before dependent conclusions.
-2. **Analyse the pattern.** Find a credible working example or authoritative reference and understand its complete relevant path, lifecycle and dependencies. Compare inputs, state, configuration, ordering and implementation. Account for material differences without dismissing small ones. Record when no credible comparator exists. A difference or first bad revision identifies a candidate, not its cause.
-3. **Test hypotheses.** Read [hypothesis experiments](references/hypothesis-experiments.md). Keep grounded, ranked alternatives in the causal record. State one active mechanism, supporting evidence, prediction and falsifier before the smallest discriminating observation or intervention. Control material conditions, inspect the result and update the account. Undo owned edits motivated by rejected hypotheses. Revisit the oracle and shared premises when attempts contradict the account or expose new coupling. Persist until the mechanism explains the exact failure and trigger, observations establish the relevant transition, and discriminating evidence favours it over the strongest alternatives, or a concrete evidence, access or authority blocker prevents progress. Prefer controlled runtime confirmation whenever safely available. Decisive captured evidence or direct analysis can suffice. Suggestive evidence remains a hypothesis.
-4. **Implement and verify.** For diagnosis-only work, return the supported account and stop. For an authorised repair, first consider removing unnecessary work or correcting the existing rule or state owner. Check related occurrences of the demonstrated pattern within the authorised capability and report wider discoveries separately. Restore owned experimental edits before handing off. Invoke [$implement](../implement/SKILL.md) with the causal record, intended contract, original signal, minimal repair boundary and verification obligations. It owns testing eligibility, implementation, simplification, checks and independent review. Require verification against the original failure and relevant causal observations before treating the change as working. If they contradict the account, record the result, revert that attempt's owned repair edits and resume investigation. Check the final candidate against the original signal after implementation finishes.
+Apply every relevant rule.
 
-Load specialised guidance as soon as its signal appears. Combine techniques when they answer different unresolved questions.
+- Investigate in the main conversation. Scale the work to the uncertainty. Keep observations separate from inferences. Track hypotheses, predictions, results and next steps in context. Consolidate long investigations without creating reports.
+- Preserve existing work and failure evidence. Keep production and external systems read-only. Protect secrets and personal data.
+- Prefer existing diagnostic tools. Diagnosis alone permits reversible local experiments within the caller's permissions. Restore probes and experimental changes after use, before handoff or on any exit.
+- Invoke the `elicit` skill if intended behaviour or authority remains materially unclear. Invoke the `research` skill for material external uncertainty. Resolve each gap before relying on it.
 
-| Signal                                                         | Read                                                                 |
-| -------------------------------------------------------------- | -------------------------------------------------------------------- |
-| Large trigger or regression between reliably classified states | [Reduction and bisection](references/reduction-and-bisection.md)     |
-| Timing, order, randomness, load or shared-state dependence     | [Nondeterministic faults](references/nondeterministic-concurrent.md) |
-| Latency, throughput, retention, exhaustion or resource cost    | [Performance faults](references/performance-resource.md)             |
+## Steps
 
-Record the initial signal and intended contract, append each experiment's prediction and actual result, and update the supported account, owned edits, blockers and next step before pausing or handing off. Link evidence by path or provenance and preserve rejected hypotheses. Keep the record concise rather than copying full tool transcripts. Use [$research](../research/SKILL.md) when a material external-knowledge question needs a durable cited investigation.
+Complete these steps in order.
 
-## Finish
+1. Establish the intended behaviour, actual result and exact conditions that distinguish this failure. Attempt safe reproduction whenever practical. Preserve the original case before reducing it.
+2. Trace the wrong value, decision or effect back to the first broken invariant. Compare a working path where available. Identify plausible explanations grounded in the evidence.
+3. Apply the **scientific method**. What evidence would demonstrate this mechanism, and what would prove it wrong?
+    - Before each experiment, predict a distinguishing observation and its falsifier. What will this experiment tell me that I don't already know? Run the smallest safe check. Control other relevant conditions.
+    - Classify the result as supporting, contradicting or inconclusive. Reject contradicted explanations. What did I learn, and how does it change the next experiment?
+    - Reassess shared assumptions when predictions fail. Continue until evidence explains the trigger, mechanism and symptom and distinguishes credible alternatives. Decisive traces or code analysis can suffice when replay is impractical. If blocked, stop before repair.
+4. Apply **impact analysis** and **variant analysis**. Trace consumers and search for the same mistake across modules. Confirm each occurrence against its contract. Would correcting the responsible owner prevent every known manifestation? Flag separate defects without including them in the repair.
+5. Stop after diagnosis unless repair is authorised. Hand off the cause, evidence, original case, confirmed occurrences, responsible owners and predicted verification results.
+    - During implementation, return directly to the active workflow. It owns the repair and verification.
+    - Otherwise invoke the `implement` skill with that handoff. Require successful verification before claiming a fix. Did the correction address the cause or merely suppress the symptom?
 
-Remove owned temporary probes and experimental edits while preserving needed evidence. Update the causal record and return its absolute path with the cause and trigger, original signal, decisive experiments and rejected alternatives, repair if requested, verification and implementation results, and remaining limitations. For blocked work, name the missing evidence or access and next discriminating experiment.
+## Output
 
-**Done only when** the causal record is current and the requested outcome meets its gate. Diagnosis must explain a supported mechanism and its evidence limits. An authorised repair must change the original failure and relevant causal observations as predicted, and `$implement` must have met its completion gate. Blocked or unverified work remains incomplete. Stop at the local result. Urgent mitigation, unrelated cleanup, commit, publication, deployment and monitoring are outside this contract.
+Return the following.
+
+- Briefly explain the cause, decisive evidence and affected scope. Include any repair, verification and remaining limitations. If blocked, distinguish what is known from what remains uncertain and identify the next discriminating check.
+
+## Completion
+
+Every check must pass before declaring the work complete. Verify silently unless evidence is required. Correct failures or report blocked work as incomplete.
+
+- [ ] Evidence explains the reported failure and supports the scope of the diagnosis. Temporary changes are gone.
+- [ ] Diagnosis alone left the project unchanged. An active implementation received the full diagnosis and verification criteria.
+- [ ] Any repair delivered through this skill passed implementation checks. Evidence covers the mechanism and every confirmed manifestation. All verification gaps are explicit.

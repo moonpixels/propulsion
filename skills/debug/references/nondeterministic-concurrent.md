@@ -1,59 +1,40 @@
-# Nondeterministic and concurrent faults
+# Intermittent failures
 
-Read as soon as the signal depends on timing, order, randomness, load or shared state. Seek a replayable failing execution or a controlled failure rate. One passing retry does not verify a repair. Examples are illustrative.
+## Turn variation into a controlled input
 
-## Measure and partition
+Capture failures per attempt under the original conditions. Preserve a failing seed, order, schedule or workload. Compare from equivalent starting states. Vary the dimension that would distinguish the leading explanations.
 
-Repeat the original trigger and record failures per attempts. Preserve the seed, test order, clock, state, workload, concurrency and any captured schedule. Use the same controls for comparisons. Choose repetitions sufficient for the claim instead of adopting a universal failure-rate threshold.
+| Signal                    | Technique                 | What to preserve or control                                                |
+| ------------------------- | ------------------------- | -------------------------------------------------------------------------- |
+| Randomised data           | **Deterministic replay**  | Seed, generator version, generated input and consumption order             |
+| Suite-only failure        | **Test isolation**        | Failing order, shared globals, files, listeners, ports and teardown        |
+| Expiry or deadline        | **Virtual time**          | Clock source, time zone, boundary instants and pending callbacks           |
+| Lost or duplicate updates | **Controlled scheduling** | Participating writers, visibility, transaction boundaries and interleaving |
+| Failure under pressure    | **Stress testing**        | Workload shape, parallelism, capacity and failure counts                   |
 
-Vary the likely dimension that distinguishes current hypotheses.
+When a test passes alone, replay the failing order, then reduce the preceding sequence. Identify which earlier test leaves state behind and verify that the affected test actually reads it.
 
-| Suspected dependence      | Discriminating experiment                                             |
-| ------------------------- | --------------------------------------------------------------------- |
-| Random input              | Replay the seed or sweep a bounded input family                       |
-| Test order                | Run suspect sequences from clean state, then remove sequence elements |
-| Shared mutable state      | Correlate readers and writers, force the suspected interleaving       |
-| Completion ordering       | Observe the producer's actual completion and committed result         |
-| Time                      | Control the clock and the relevant deadline through existing tooling  |
-| Load or resource pressure | Hold workload shape constant and vary the suspected pressure          |
+## Force the suspected interleaving
 
-Stress and injected delays can amplify a failure enough to capture it. Preserve the resulting invariant violation or schedule. Logging, debugger pauses and reduced parallelism can hide the original timing. Record probe effects and verify under the original controls too.
-
-A race detector identifies the fault classes and paths it observes. A clean run does not exclude logical event-order faults or every schedule. Prefer repository-supported tooling and account for its overhead.
-
-## Worked example, lost updates
-
-Two workers maintain independent progress counters through one JSON state file. Both read the file, update their own field and write the whole object. The contract requires both counters to survive concurrent completion.
+Use barriers or existing scheduler controls to expose the proposed race. For two workers updating different counters in one document, compare sequential completion with this schedule.
 
 ```text
-Initial state: {"a": 0, "b": 0}
-Forced schedule:
-  A reads {"a": 0, "b": 0}
-  B reads {"a": 0, "b": 0}
-  A writes {"a": 1, "b": 0}
-  B writes {"a": 0, "b": 1}
-Observed: A's progress disappears.
+A reads {a:0, b:0}       B reads {a:0, b:0}
+A writes {a:1, b:0}      B writes {a:0, b:1}
+Final state {a:0, b:1}
 ```
 
-Use a barrier in the existing local harness to expose this schedule. Compare it with sequential completion, then trace every writer. Longer sleeps can change the likelihood without removing the read-modify-write race.
+Both reads precede either write. Check whether the second writer replaces the whole document. Longer sleeps can reduce overlap while leaving the lost update possible. A clean race detector run can miss this logical conflict.
 
-Determine whether the product needs one canonical object. If the counters are independent facts, separate owned state can remove shared mutation and locking work. If a canonical object is a real invariant, the repair needs structural atomicity or synchronisation. Pass this requirement and the preserved schedule to `implement`. Verify both the controlled execution and repeated original workload, with failure counts and uncertainty.
+## Distinguish readiness from premature completion
 
-## Worked example, readiness or an incorrect lifecycle
+When a test reads empty output after 50 ms, inspect the committed state at the promised completion event.
 
-A test sometimes reads an empty output array after waiting 50 ms. Observe the job's completion event, the committed output and their order.
+- **Output committed before the event.** If the test reads before completion, wait on that event or a bounded readiness condition.
+- **Event emitted before commit.** Correct the producer's completion guarantee. Delaying the consumer masks a broken contract.
 
-```text
-H1: The test reads before valid completion.
-H2: The job announces completion before committing its output.
+Preserve time assertions where elapsed time itself is the requirement.
 
-Observe output at the completion event:
-  committed output is present -> supports H1
-  event precedes commit -> supports H2
-```
+## Check recurrence
 
-For H1, use an existing completion promise, event or bounded condition wait. Observe fresh state and report a deadline failure. For H2, waiting longer hides a broken lifecycle contract. Investigate the completion owner instead. Tests of real debounce or expiry intervals need controlled time and their intended timing assertions, rather than an unrelated readiness poll.
-
-## Order-dependent pollution
-
-A test passing alone can still fail after another test leaves a listener, file, port or global behind. Preserve the failing order. Reduce the sequence against the exact failure, resetting initial state consistently between trials. Running each test individually cannot exclude a multi-test interaction. Locate the producer of the residual state and compare setup and teardown with a working owner.
+A pause, trace or reduced parallelism can suppress the fault. Compare the forced schedule and the uninstrumented original workload. Report failures per attempt before and after under matched conditions. Choose repetitions in light of the baseline frequency. Ten clean runs give little assurance against a failure previously seen once in a thousand attempts.
