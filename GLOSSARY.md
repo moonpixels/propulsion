@@ -1,43 +1,67 @@
-# Propulsion Glossary
+# Propulsion glossary
 
-## Language
+## Shared
 
-### Skill invocation
+**Fresh agent** — An agent that starts without the previous conversation. It works from the brief and the resources available to it.
 
-**Lifecycle entry point**: A skill a user invokes to begin a common software delivery task, such as product definition, ticket planning, implementation or maintenance. Users can start at the entry point that matches their available context and desired outcome.
+**Material decision** — A choice where two plausible answers would lead to meaningfully different outcomes within the agreed scope.
 
-**Supporting skill**: A skill that supplies a focused capability to a lifecycle entry point through composition. Users can also invoke supporting skills directly when they need that capability.
+## Skill invocation
 
-**Breadth-first planning**: Establish product scope before detailing individual features, then break a selected feature into small executable tickets. Each level narrows the work without making earlier levels mandatory for an understood task.
+**Canonical skill name** — The value of `name` in `SKILL.md`. In the Codex prompt `$implement`, the name is `implement`.
 
-**Explicit invocation**: A skill is selected by name in the request. This is Propulsion's default entry mode.
+**Explicit invocation** — The user selects a skill by name.
 
-**Implicit invocation**: The agent selects a skill without a named request because its trigger applies. Propulsion allows this by default.
+**Explicit-only skill** — A skill that requires an explicit request by name from the user.
 
-**Explicit-only skill**: A skill the user must select by name. The agent cannot start it automatically, so a workflow that needs to invoke it must account for that restriction.
+**Implicit invocation** — The agent selects a skill because its description matches the task. Propulsion allows this by default.
 
-**Canonical skill name**: The exact value of `name` in a skill's `SKILL.md` frontmatter, independent of its installation path and the agent's invocation syntax.
+**Skill composition** — One skill calls another to handle part of a task. For example, `implement` calls `code-review` for an independent assessment.
 
-**Composed invocation**: A skill invokes another skill as part of its workflow, using the called skill's public contract. Composition is distinct from implicit selection.
+## Skill authoring
 
-**Duplicated procedure**: A composing skill or supporting resource repeats execution rules owned by a skill it delegates to. Caller-specific inputs, sequencing, authority boundaries and outcome checks define composition rather than duplicated procedure.
+**Completion gate** — The checks in the Completion section that must all pass before the agent can declare the work complete.
 
-**Package selection**: A read-only decision about which package, if any, suits a project need. The calling agent delegates discovery to `research` and evaluates the candidates itself.
+**Deletion test** — A way to judge whether an instruction earns its place. Would removing it lose essential information, change required behaviour or weaken verification?
 
-### Skill structure
+**Inputs** — Values or files the agent must have before the skill can proceed.
 
-**Reference**: A supporting document that groups specialised rules, techniques or examples for one skill. The skill lists each reference and its loading condition directly in `SKILL.md`.
+**Reference** — A supporting document linked directly from `SKILL.md` with a condition that tells the agent when to read it.
 
-**Rules**: Constraints and decision criteria that govern how an agent performs a skill. Their order carries no meaning.
+**Rules** — Constraints that apply regardless of the order in which the agent works.
 
-**Steps**: Actions that must happen in a particular order for the skill to achieve its outcome.
+**Short description** — The text in `agents/openai.yaml` that tells people browsing the skill picker what they can achieve.
 
-**Completion gate**: The set of checks that must all pass before an agent can claim a skill's work is complete. A failed or unverified check leaves the work incomplete.
+**Skill bundle** — The directory containing `SKILL.md`, `agents/openai.yaml` and any supporting resources for one skill.
 
-### Software quality
+**Skill description** — The text in `SKILL.md` that tells the agent what the skill does and when to use it.
 
-**Deterministic measurement**: A reproducible tool-produced observation of one named property of a fixed software candidate, with its scope, components, configuration, limitations, and comparison basis preserved. An attention threshold requires appraisal but is not by itself a defect, an overall quality score, or permission to weaken behaviour or design.
+**Steps** — Actions whose order affects the result or ensures a prerequisite is met.
 
-**Simplification run**: A sustained simplification of a requested feature, module or codebase, including its related tests, driven by complexity measurement and independent cleanup reviews. Accepted changes are delivered through the implementation skill while preserving observable behaviour.
+## Elicitation
 
-**Running report**: The sole durable recovery record for a simplification run, retaining scope, constraints, decisions, essential evidence, outstanding work and completion progress across context compaction and resumption. Supporting artefacts are disposable, so recovery relies on the report's contents. It supports the final summary without reproducing the Git diff.
+**Confirmed synthesis** — A summary of the intended outcome, scope and decisions that the user has explicitly agreed to as a whole.
+
+**Theoretical saturation** — The point at which reviewing the whole outcome raises no new material questions and reopens no earlier decisions.
+
+## Software delivery
+
+**Active implementation** — An `implement` workflow already in progress. Skills it calls return to that workflow so the same agent remains responsible for the change.
+
+**Deletion test** — A design check that asks whether removing an abstraction would eliminate complexity or pass it on to callers.
+
+**Independent review** — A read-only assessment by a fresh agent. The reviewer sees the requirements and verification evidence without the author's reasoning or previous verdicts.
+
+**Promise** — An observable behaviour a caller can rely on. For example, retrying a payment leaves the customer with a single charge.
+
+## Codebase improvement
+
+**Checkpoint** — A temporary record outside the repository that lets the agent resume an improvement run. It captures the last verified state, rejected ideas and work still to do.
+
+**Improvement commit** — A local commit for one verified, independently reviewed change that can be reverted on its own. Any initial commit of outstanding work is separate.
+
+**Theoretical saturation** — The point at which the combined result passes verification and the whole scope has been examined. Both the agent and the independent reviewer find no worthwhile improvements left to pursue.
+
+## Dependency upgrades
+
+**Checkpoint** — The project state preserved before an upgrade batch so the agent can undo that batch while keeping earlier upgrades and user edits.
