@@ -54,6 +54,8 @@
 
 **Promise** — An observable behaviour a caller can rely on. For example, retrying a payment leaves the customer with a single charge.
 
+**Requirements sufficiency** — The point at which the agent can tell what to change, what to preserve and how to verify the result without guessing at a material decision.
+
 ## Codebase improvement
 
 **Checkpoint** — A temporary record outside the repository that lets the agent resume an improvement run. It captures the last verified state, rejected ideas and work still to do.

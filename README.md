@@ -43,7 +43,7 @@ Once you've confirmed the summary, send `$implement` in the same conversation. T
 
 When you're happy with the change, send `$commit`. Once you're ready to publish the branch, send `$pull-request`.
 
-Start wherever makes sense for the task. For instance, if a book appears twice after you add it, start with `$debug`.
+If you already know what needs to change and how to check it, go straight to `$implement`. If a book appears twice after you add it, start with `$debug`.
 
 Codex can select most skills automatically. You'll need to call `$define-product`, `$improve-codebase` and `$upgrade-dependencies` explicitly.
 
