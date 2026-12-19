@@ -32,6 +32,7 @@ Complete these steps in order.
 1. On the initial request and after each answer or discovery, compare affected terms with the glossary and relevant project evidence.
     - Use the glossary for established vocabulary, specifications for documented intent and code and tests for current behaviour.
     - Challenge conflicting evidence before revising a disputed meaning. Honour confirmed user intent even when implementation lags behind.
+    - If the assignment itself is read-only, return material terminology discoveries to the caller and stop before writing. Continue maintenance alongside read-only skills in writable conversations.
 2. As soon as a meaning is clear, update the glossary and reconcile related entries. Create the file from the [glossary template](assets/glossary-template.md) on the first resolved entry. Leave provisional or disputed meanings untouched.
 3. Read back the affected entries and correct any errors before the next question or dependent work.
 
@@ -41,6 +42,6 @@ When a term is settled but a policy remains open, record the term immediately. I
 
 Every check must pass before declaring the work complete. Verify silently unless evidence is required. Correct failures or report blocked work as incomplete.
 
-- [ ] Every resolved project term encountered was recorded and checked before the next question or dependent work.
+- [ ] Read-only assignments left the glossary unchanged and returned material discoveries. Otherwise, every resolved project term was recorded and checked before the next question or dependent work.
 - [ ] Affected entries follow the glossary conventions and agree within each context.
 - [ ] Unresolved meanings remain unchanged and any blockers have been surfaced.
