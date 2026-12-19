@@ -6,7 +6,7 @@ Give the investigator the batch, resolved starting versions, proposed targets, r
 
 - **What must change to remain compatible?** Check official changelogs, release notes, upgrade guides and current API documentation for migration order, codemods, breaking changes, deprecations, new defaults, support requirements and security advisories.
 - **What can we now simplify, improve or remove?** Identify first-party alternatives, newly supported use cases, recommended patterns and obsolete workarounds.
-- If guidance is incomplete, seek official source comparisons, merged changes and maintainer discussions. Return unresolved material questions to the investigator. Hold back a target when a consequential gap remains.
+- If guidance is incomplete, seek official source comparisons, merged changes and maintainer discussions. Return unresolved material questions to the investigator. Mark the upgrade incomplete while a consequential gap remains.
 - Investigate transitive changes when security, compatibility, behaviour or verification raises a concern. If resolution introduces an unresearched direct version, cover the missing interval before accepting it.
 
 ## Apply the supported migration

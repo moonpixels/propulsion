@@ -12,7 +12,7 @@ Use **checkpointing** before mutation. Preserve the exact pre-batch state, inclu
 
 ## Recover without losing progress
 
-Use the active implementation's debugging process for unexplained failures. Repair missed migrations or compatibility issues and repeat the checks. If the target is unsuitable, try the newest supported alternative with appropriate release evidence.
+Use the active implementation's debugging process for unexplained failures. Repair missed migrations or compatibility issues and repeat the checks against the same target. If a new environment requirement emerges, resolve it with the user before revising the target.
 
 Before retrying from a failed state, restore only that attempt's changes. Regenerate the installed state from the checkpoint's lockfiles and verify the previous behaviour. Preserve concurrent edits. If restoration is uncertain, stop affected work and report the exact risk.
 
