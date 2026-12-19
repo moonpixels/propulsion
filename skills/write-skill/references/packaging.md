@@ -46,6 +46,7 @@ Include `agents/openai.yaml` in every bundle. Write both fields for the person c
 
 - Choose a readable `display_name`. Use familiar search terms in the title and description.
 - In `short_description`, describe what the person can accomplish in plain language. Address them directly where it feels natural.
+- Disclose consequential side effects the person might overlook, such as committing outstanding work or publishing a branch.
 - Omit internal procedures, dependencies and invocation criteria.
 
 For a guided conversation, show the person what they can clarify.

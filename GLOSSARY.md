@@ -30,7 +30,7 @@
 
 **Rules** — Constraints that apply regardless of the order in which the agent works.
 
-**Short description** — The text in `agents/openai.yaml` that tells people browsing the skill picker what they can achieve.
+**Short description** — The text in `agents/openai.yaml` that tells people browsing the skill picker what they can achieve and flags any significant side effects they might miss.
 
 **Skill bundle** — The directory containing `SKILL.md`, `agents/openai.yaml` and any supporting resources for one skill.
 
