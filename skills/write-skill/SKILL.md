@@ -1,6 +1,6 @@
 ---
 name: write-skill
-description: Create or revise reusable agent skills. Use when capturing a recurring workflow as a skill or reviewing an existing skill for improvements.
+description: Create, review or revise reusable agent skills. Use when capturing a recurring workflow, assessing an existing skill or improving its behaviour.
 ---
 
 # Write skill
@@ -13,8 +13,8 @@ Write a concise skill that a fresh agent can follow without the authoring conver
 
 Read each reference when its condition applies.
 
-- [Packaging](references/packaging.md) before agreeing the invocation policy.
-- [Structure](references/structure.md), [writing](references/writing.md) and [examples](references/examples.md) before drafting any new or revised skill.
+- [Packaging](references/packaging.md) before reviewing a skill or agreeing its invocation policy.
+- [Structure](references/structure.md), [writing](references/writing.md) and [examples](references/examples.md) before drafting or reviewing a skill.
 - [Behavioural testing](references/evaluation.md) before designing scenarios.
 
 ## Rules
@@ -24,7 +24,8 @@ Apply every relevant rule.
 - Apply the **Single Responsibility Principle**. Keep related decisions together around one outcome. Separate independently useful capabilities with their own triggers and outcomes.
 - Apply **DRY**. Give each instruction one authoritative home. Leave another skill's procedure to that skill.
 - Invoke a skill in the rule or step that needs it. Use an explicit verb and its exact frontmatter name in backticks. Supply caller-specific inputs and constraints. Require success before dependent work.
-- Bring the entire revised bundle up to the current standard. Preserve agreed behaviour, including unaffected behaviour. Freely rewrite, consolidate or delete existing material.
+- For review alone, inspect the bundle and its callers read-only. Follow only step 3 and run paired scenarios only on explicit request. Leave revisions to the caller.
+- For revisions, bring the entire bundle up to the current standard. Preserve agreed behaviour, including unaffected behaviour. Freely rewrite, consolidate or delete existing material.
 
 ## Steps
 
@@ -45,15 +46,14 @@ Complete these steps in order.
 
 Return the following.
 
-- The skill location, changes and concise evidence from the scenarios.
+- The skill location, evidence-backed findings and recommendations or changes made, and concise evidence from any scenarios.
 - Any unresolved requirement and the work it blocks.
 
 ## Completion
 
 Every check must pass before declaring the work complete. Verify silently unless evidence is required. Correct failures or report blocked work as incomplete.
 
-- [ ] The user confirmed the intended behaviour before any draft or edit.
-- [ ] Every requirement has an authoritative home. Every retained item serves a requirement and passes the deletion test.
-- [ ] Editorial review passed before testing, including checks of metadata, links and dependencies.
-- [ ] Paired scenarios demonstrate every enforced behaviour with no unresolved failure.
-- [ ] Applicable repository checks pass on the final changes.
+- [ ] Editorial review covered requirements, the deletion test, metadata, links and dependencies.
+- [ ] For review alone, the bundle is unchanged and findings identify any evidence gaps.
+- [ ] For creation or revision, the user confirmed the intended behaviour before drafting or editing. Every requirement has an authoritative home and all editorial findings were resolved before testing.
+- [ ] For new or revised skills, paired scenarios demonstrate every enforced behaviour with no unresolved failure. Applicable repository checks pass on the final changes.
