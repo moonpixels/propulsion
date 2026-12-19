@@ -1,13 +1,13 @@
 ---
 name: pull-request
-description: Publish a branch for review with a concise account of the change. Use when the user asks to open or update a pull request.
+description: Publish a branch for review with a concise account of the change. Use when asked to open a pull request or publish further changes to an existing one.
 ---
 
 # Pull request
 
 ## Overview
 
-Publish the complete branch as one matching open pull request. Stop at verified publication.
+Publish the complete branch as one matching open pull request. Leave standalone title, description and other metadata edits to the caller without starting this workflow.
 
 ## Rules
 
