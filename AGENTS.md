@@ -1,5 +1,3 @@
-- When a user correction establishes a durable project-wide instruction needed in every session, ask whether to invoke `$maintain-agents` to add it.
-- When creating, reviewing or maintaining skills, invoke `$write-skill`.
-- Default to a user-agent workflow; do not introduce team roles, named accountable people, approval bodies, or third-party coordination.
-- Assume the execution harness supports fresh agents; do not add fallback handling for their unavailability.
-- After implementing changes run `bun run checks` before handoff.
+- When a user correction establishes a durable project convention likely to affect future decisions, offer to invoke the `maintain-agents` skill to record it.
+- When a request conflicts with project instructions, distinguish a one-off exception from a permanent change. Clarify uncertain intent before proceeding.
+- Invoke the `maintain-ubiquitous-language` skill throughout every conversation.
