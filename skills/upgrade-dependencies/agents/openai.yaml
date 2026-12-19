@@ -1,3 +1,5 @@
 interface:
     display_name: 'Upgrade Dependencies'
-    short_description: 'Upgrade dependencies through verified migrations'
+    short_description: 'Update project dependencies and simplify the code that uses them'
+policy:
+    allow_implicit_invocation: false

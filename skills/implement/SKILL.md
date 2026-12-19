@@ -23,14 +23,16 @@ Apply every relevant rule.
 - Scale work to the actual decisions and risks. Keep routine planning and engineering judgements internal. Preserve unrelated work and stop at local delivery unless separately authorised.
 - Invoke the `debug` skill for every unexplained failure, whether reported or encountered during delivery. Require a supported diagnosis before repair. Keep this implementation active and reuse the diagnosis while its evidence holds.
 - Correct the cause at its owner across every confirmed occurrence. Flag separate defects outside the agreed scope.
-- When new evidence changes the agreement or exposes a material user choice, pause affected work. Invoke the `elicit` skill again and obtain confirmation before continuing.
+- When new evidence changes the agreement or exposes a material user choice, pause affected work. Invoke the `elicit` skill and obtain confirmation before continuing.
 - Resolve routine technical choices independently. Invoke the `research` skill for material uncertainty requiring investigation. Require sufficient evidence before dependent work.
 
 ## Steps
 
 Complete these steps in order.
 
-1. Invoke the `elicit` skill for every change. Reuse a confirmed synthesis when it still covers the whole outcome. Otherwise obtain explicit agreement before editing. Identify the observable evidence that will establish success.
+1. Establish scope and identify observable evidence of success before editing.
+    - Accept the calling skill's scope without further confirmation only if the user explicitly invoked it, its instructions define that invocation as authorisation for the requested work and all material decisions are resolved.
+    - Otherwise invoke the `elicit` skill. Reuse a confirmed synthesis when it still covers the whole outcome or obtain explicit agreement before editing.
 2. Inspect project instructions, affected modules, consumers and current checks. Establish the baseline needed to distinguish regressions. What existing functionality would avoid writing and maintaining this code?
     - Prefer suitable existing and framework-native solutions. Apply **Convention over Configuration**. Consult official documentation for installed versions before introducing or materially changing framework or dependency usage. Look for native replacements for bespoke code in scope.
     - Invoke the `select-packages` skill before writing substantial custom code for a common capability or adopting a new package. Resolve selection before integrating a justified dependency.

@@ -1,37 +1,32 @@
-# Upgrade techniques
+# Migration and modernisation
 
-These examples illustrate the method in [the skill](../SKILL.md). Versions and placeholders are illustrative. Consult current official documentation and the installed CLI before adapting commands.
+## Assemble the evidence
 
-## Target the researched version
+Give the investigator the batch, resolved starting versions, proposed targets, relevant usage and constraints. Ask for concise findings per dependency with direct source links. Cover every intervening release, including minor and patch updates.
 
-A general update may stay inside existing ranges. For example, `npm update` cannot migrate `^2.0.0` to major 3. Use a targeted install after researching that migration. Preserve the original dependency group and range style.
+- **What must change to remain compatible?** Check official changelogs, release notes, upgrade guides and current API documentation for migration order, codemods, breaking changes, deprecations, new defaults, support requirements and security advisories.
+- **What can we now simplify, improve or remove?** Identify first-party alternatives, newly supported use cases, recommended patterns and obsolete workarounds.
+- If guidance is incomplete, seek official source comparisons, merged changes and maintainer discussions. Return unresolved material questions to the investigator. Hold back a target when a consequential gap remains.
+- Investigate transitive changes when security, compatibility, behaviour or verification raises a concern. If resolution introduces an unresearched direct version, cover the missing interval before accepting it.
 
-```sh
-# Illustrative npm production dependency with a caret range.
-npm install --save-prod 'library@^3.2.1'
+## Apply the supported migration
 
-# Illustrative npm development dependency with an exact pin.
-npm install --save-dev --save-exact 'build-tool@4.1.2'
-```
+Prefer the official migration CLI and codemods, then suitable project upgrade scripts, then the owning package manager. Confirm command semantics, target versions and side effects before execution.
 
-[npm update](https://docs.npmjs.com/cli/commands/npm-update/) also has different manifest-saving defaults from [npm install](https://docs.npmjs.com/cli/commands/npm-install/). Check both the declaration and resolved version. Use the existing manager's equivalent command rather than introducing npm into another ecosystem.
+- Preserve the package manager, workspace, dependency group and range or pin convention. For a major outside an existing range, use a targeted command that updates the declaration and resolution.
+- Edit a hand-maintained version declaration directly only when the tooling cannot express the change. Always regenerate lockfiles and other derived artefacts through their owning tools.
+- Align linked pins. For actions and reusable workflows, verify the upstream release commit and preserve full SHA pins and version comments. For images, match tags and digests to the intended platform set and variant. Refresh pinned checksums from trusted release evidence.
+- Inspect generated changes. Complete manual steps and search for missed consumers, configuration, tests and deprecated usage.
 
-## Upgrade a coupled set
+## Modernise the affected code
 
-Suppose a framework major needs a matching renderer, plugin, and type package. Research their compatibility together and treat the set plus its required migrations as one batch. A successful package installation does not prove the application's rendering still works.
+**If we implemented this today with the upgraded dependency, would we still write it this way?**
 
-Use the framework's migration CLI where provided. [Angular's `ng update`](https://angular.dev/cli/update) and [update guide](https://angular.dev/update-guide) illustrate explicit major targets and automated migrations. Apply the guide to the project's actual starting version and usage. Review transformed files and exercise affected behaviour before advancing.
+Apply **change impact analysis** across all uses of the changed capability. Adopt supported improvements that demonstrably reduce maintenance or improve correctness, performance or clarity. Preserve errors, defaults and edge cases. Remove redundant wrappers, dependencies, configuration and obsolete tests once their responsibilities are covered. Check remaining consumers before removal.
 
-## Respect runtime constraints
+For example, suppose a client adds bounded retries. Compare the existing helper's contract with the new policy.
 
-Suppose a package's latest major needs Node 20 but the project must remain on Node 18. Confirm that requirement from release metadata. Select the newest supported package version compatible with the fixed runtime, or explain that no safe target exists. Report the blocked latest major and any runtime support limitation. A newer Node on the agent's machine does not establish Node 18 compatibility.
+- **Equivalent behaviour.** Both retry only transient failures on idempotent operations with the same limits and backoff. Use the native policy and remove the redundant helper.
+- **Different behaviour.** The default also retries writes. Configure the safe subset or retain the missing protection. A shorter call that can duplicate a payment is a regression.
 
-For requested runtime upgrades, check the current [Node release policy](https://nodejs.org/en/about/previous-releases) or the language's own support policy. [PHP](https://www.php.net/supported-versions.php) uses active and security support periods rather than an LTS designation. Include extensions, native modules, base-image variants, and deployment support in the compatibility check.
-
-[Composer](https://getcomposer.org/doc/03-cli.md) provides `why-not` for blockers and `check-platform-reqs` for the real PHP and extensions. Its configured platform can differ from the machine running validation.
-
-## Restore a failed batch
-
-Before mutation, save the relevant files' current contents, including existing user edits. If a batch fails, use the failure to identify a missing migration or incompatibility. Repair it and rerun checks, or restore only that batch's changes and reinstall from its previous lockfile. Inspect the resulting files before another batch.
-
-For reproducibility, use the manager's locked-install mechanism. [npm ci](https://docs.npmjs.com/cli/commands/npm-ci/) checks manifest and lockfile agreement and replaces the installation. Run it in an appropriate environment for the project. Preserve previous successful batches and unrelated work when restoring.
+A newly recommended project layout alone does not justify restructuring a working application.
