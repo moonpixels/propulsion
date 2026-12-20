@@ -31,21 +31,21 @@ done
 
 ## Example workflow
 
-Suppose you want people to be able to share a reading list in **Shelf**, a book tracking app. Start by asking Codex how that might work.
+Suppose you want people to be able to share a reading list in **Shelf**, a book tracking app. Use `elicit` to explore the idea with your coding agent.
 
 ```text
-$elicit How should people share their reading lists in Shelf?
+How should people share their reading lists in Shelf?
 ```
 
 Can anyone with the link see the list? Can they add books? The agent explores one question at a time, then summarises what you've agreed.
 
-Once you've confirmed the summary, send `$implement` in the same conversation. The agent works out where the change belongs, tests the behaviour, simplifies the affected code and asks another agent to review the result.
+Once you've confirmed the summary, use `implement` in the same conversation. The agent works out where the change belongs, tests the behaviour, simplifies the affected code and asks another agent to review the result.
 
-When you're happy with the change, send `$commit`. Once you're ready to publish the branch, send `$pull-request`.
+When you're happy with the change, use `commit`. Once you're ready to publish the branch, use `pull-request`.
 
-If you already know what needs to change and how to check it, go straight to `$implement`. If a book appears twice after you add it, start with `$debug`.
+If you already know what needs to change and how to check it, go straight to `implement`. If a book appears twice after you add it, start with `debug`.
 
-Codex can select most skills automatically. You'll need to call `$define-product`, `$improve-codebase` and `$upgrade-dependencies` explicitly.
+Your agent harness can select most skills automatically. You'll need to call `define-product`, `improve-codebase` and `upgrade-dependencies` explicitly.
 
 ## Skills
 
