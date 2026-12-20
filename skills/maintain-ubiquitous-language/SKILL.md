@@ -1,29 +1,47 @@
 ---
 name: maintain-ubiquitous-language
-description: Sharpen and maintain ubiquitous language when project terminology is introduced, ambiguous, conflicting, renamed, or deprecated.
+description: Keep project terminology consistent in conversation and in the project glossary. Use when discussing software project concepts, naming features or describing behaviour, especially as terms emerge, change or conflict.
 ---
 
 # Maintain ubiquitous language
 
-Actively sharpen **DDD ubiquitous language** and keep one root `GLOSSARY.md` current throughout the conversation. Capture each resolved meaning immediately.
+## Overview
 
-## Inputs
+Apply **Ubiquitous Language** throughout the conversation. Use the project's vocabulary precisely and keep one root `GLOSSARY.md` useful to newcomers and agents.
 
-Take affected terms and their intended meanings from the conversation or caller handoff. Read root `GLOSSARY.md` and relevant project evidence. A clear, stable supplied meaning is resolved. Confirmed intended meaning governs an intended change. Current behaviour is evidence, not authority for intent.
+## References
 
-## Method
+Read each reference when its condition applies.
 
-1. **Ground the language.** Compare every affected term with the glossary and relevant evidence, including meanings already resolved in the incoming context. Use canonical terms in the dialogue.
-2. **Sharpen the model.** Challenge vague, overloaded, or conflicting terms. Propose precise canonical names and test conceptual boundaries with concrete scenarios. Ask one resolving question at a time when intent remains unclear. During `$elicit`, put these questions into its active decision tree. Preserve unresolved entries. Report code or document discrepancies against confirmed intended meaning to the caller without reopening settled intent.
-3. **Write immediately.** As soon as a meaning resolves, write it to `GLOSSARY.md` and read the affected entries back **before the next question or dependent work**. Do this for supplied meanings before questioning begins and after each answer or discovery. Never queue definitions for a batch or wait for the final synthesis. Routine resolved updates need no separate approval.
-4. **Reconcile affected entries.** Create the root file lazily. Preserve local formatting and unrelated terms, update existing entries, and remove duplicates. Define each canonical term in one or two project-native sentences. Qualify legitimately different meanings within the root glossary. Retain aliases, discouraged synonyms, or deprecations only while they help interpret project evidence. Keep general programming concepts, specifications, and implementation rationale in their own authorities.
+- [Glossary conventions](references/glossary.md) before creating or updating entries.
 
-Use [the glossary template](assets/glossary-template.md) when creating the first glossary. Group related concepts when useful.
+## Rules
 
-For example, if Reservation is resolved while its expiry policy remains open, write Reservation now and continue questioning about expiry. Keep the expiry rule with its specification.
+Apply every relevant rule.
 
-## Finish
+- Test each candidate. Would omitting this term make it harder for a newcomer to understand, discuss or accurately model the domain? Include project-specific concepts, actions, states, events and relationships. Skip general vocabulary with its usual meaning.
+- Use the agreed term consistently within its **bounded context**. Allow the same word to mean different things in different contexts.
+- Challenge vague, misleading, inconsistent or unnecessarily technical names. Suggest a more precise term, explain the distinction and respect an informed choice.
+- Correct clear misuse briefly and continue. When intent is ambiguous or disputed, explain the distinction and ask one focused question at a time.
+- Keep routine maintenance silent. Surface unresolved meanings, material discrepancies and write failures. Leave code and other documentation changes to the caller.
 
-Keep routine resolved updates silent in progress messages and the final handoff. Report only material discrepancies, unresolved meanings, or write failures through the caller. Leave code and other document repairs with the caller.
+## Steps
 
-**Done only when** every resolved affected meaning is written and checked, affected entries are consistent, and every unresolved meaning is explicitly reported unchanged. A failed write leaves maintenance incomplete. Continue maintaining the glossary while the surrounding conversation proceeds.
+Complete these steps in order.
+
+1. On the initial request and after each answer or discovery, compare affected terms with the glossary and relevant project evidence.
+    - Use the glossary for established vocabulary, specifications for documented intent and code and tests for current behaviour.
+    - Challenge conflicting evidence before revising a disputed meaning. Honour confirmed user intent even when implementation lags behind.
+    - If the assignment itself is read-only, return material terminology discoveries to the caller and stop before writing. Continue maintenance alongside read-only skills in writable conversations.
+2. As soon as a meaning is clear, update the glossary and reconcile related entries. Create the file from the [glossary template](assets/glossary-template.md) on the first resolved entry. Leave provisional or disputed meanings untouched.
+3. Read back the affected entries and correct any errors before the next question or dependent work.
+
+When a term is settled but a policy remains open, record the term immediately. If a reservation holds a seat, define it now even while its expiry is undecided. If it might instead mean a place on a waiting list, clarify first.
+
+## Completion
+
+Every check must pass before declaring the work complete. Verify silently unless evidence is required. Correct failures or report blocked work as incomplete.
+
+- [ ] Read-only assignments left the glossary unchanged and returned material discoveries. Otherwise, every resolved project term was recorded and checked before the next question or dependent work.
+- [ ] Affected entries follow the glossary conventions and agree within each context.
+- [ ] Unresolved meanings remain unchanged and any blockers have been surfaced.

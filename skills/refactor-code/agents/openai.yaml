@@ -1,0 +1,3 @@
+interface:
+    display_name: 'Refactor Code'
+    short_description: 'Find code smells and simplify complex code without changing behaviour'

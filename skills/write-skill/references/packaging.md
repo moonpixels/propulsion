@@ -1,32 +1,72 @@
-# Packaging
+# Package a skill
 
-## Required files
+## Agree invocation policy
 
-Every bundle includes `SKILL.md` and `agents/openai.yaml`.
+Allow implicit invocation by default. Omit both policy flags.
 
-Start `SKILL.md` with YAML frontmatter:
+During elicitation, recommend explicit-only invocation for long-running, expensive or high-impact work and external publication. Check whether another skill needs to invoke it. Claude Code blocks model invocation of explicit-only skills. Resolve any conflict with the user.
 
-| Field         | Requirement                                                                      |
-| ------------- | -------------------------------------------------------------------------------- |
-| `name`        | 1–64 lowercase letters, digits, or single hyphens. Match the directory name.     |
-| `description` | Non-empty string, at most 1,024 characters. State the task and decisive trigger. |
-
-Use this minimal OpenAI adapter, replacing the illustrative values:
+When the user agrees to explicit-only invocation, set both flags.
 
 ```yaml
-interface:
-    display_name: 'Reconcile Import Schema'
-    short_description: 'Reconcile CSV fields against a schema'
+# SKILL.md frontmatter
+disable-model-invocation: true
 ```
 
-## Resources and scripts
+```yaml
+# agents/openai.yaml
+policy:
+    allow_implicit_invocation: false
+```
 
-Use `references/` for conditional detail and worked examples, `assets/` for templates or copied output material, and `scripts/` for deterministic operations. Name reference files in lowercase with words separated by hyphens, such as `test-doubles.md`. Create only files with a concrete use. Link resources relative to the containing file and state when to reach them. Use called skills' public contracts without restating their procedures. Remove obsolete or orphaned resources and update affected callers.
+## Identify the task
 
-Prefer an existing tool over a new helper. Bundle a script when recurring parsing, validation, or transformation can be made repeatable. Document its command, inputs, outputs, runtime, exit codes, and side effects where it is called. Use non-interactive arguments, bounded output, and actionable errors. Make retries idempotent where possible. Test changed helpers on valid and invalid inputs.
+Start `SKILL.md` with YAML frontmatter. Match `name` to the directory. Use 1–64 lowercase letters, digits and single hyphens between words. Choose the shortest recognisable name that distinguishes the task from neighbouring skills on its own.
 
-## Validator
+Write the two description sentences in the template using the caller's vocabulary. Stay within 1,024 characters.
 
-Install the [validator dependencies](tokens.md) once. Use `--help` for the CLI contract. Check destination loading when discovery or invocation changes.
+- State the outcome. Keep procedures and dependencies in the body.
+- Describe the request, input or symptom that distinguishes the task, even for explicit-only skills. A caller must be able to recognise the need without knowing the skill's name.
+- Express invocation policy through the flags. Reserve client-specific command syntax for user documentation.
+- Add an exclusion only to prevent a likely mismatch.
 
-Errors block packaging. Warnings flag missing or misordered template headings, empty sections, and an unrecognised completion gate for review. A justified tiny or router layout can pass with warnings. Gate wording alone does not prove behaviour.
+For a pull request review, the identifying input distinguishes the task from reviewing a local diff. The internal handoff adds no selection information.
+
+```yaml
+# Before
+description: Resolve the PR revisions and invoke code-review on the diff.
+
+# After
+description: Assess a pull request for defects. Use when the caller asks for a review by PR number or URL.
+```
+
+## Write for the skill picker
+
+Include `agents/openai.yaml` in every bundle. Write both fields for the person choosing a skill.
+
+- Choose a readable `display_name`. Use familiar search terms in the title and description.
+- In `short_description`, describe what the person can accomplish in plain language. Address them directly where it feels natural.
+- Disclose consequential side effects the person might overlook, such as committing outstanding work or publishing a branch.
+- Omit internal procedures, dependencies and invocation criteria.
+
+For a guided conversation, show the person what they can clarify.
+
+```yaml
+# Before
+interface:
+    display_name: 'Elicit'
+    short_description: 'Uncover and confirm what the user wants'
+```
+
+```yaml
+# After
+interface:
+    display_name: 'Elicit'
+    short_description: 'Explore your ideas and clarify what you want through guided questioning'
+```
+
+## Check the bundle
+
+- Link files relative to the containing document. Keep reusable templates and output material in `assets/`.
+- Reuse existing tools. Put repeatable mechanical operations in `scripts/` when a script earns its maintenance cost. Document how to run it, expected results and side effects. Exercise valid and invalid inputs.
+- Read back both YAML mappings. Check each linked resource exists, each named dependency resolves and affected callers can still use the skill. Remove obsolete resources.

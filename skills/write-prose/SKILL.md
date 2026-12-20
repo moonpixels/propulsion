@@ -1,28 +1,57 @@
 ---
 name: write-prose
-description: Write clear, succinct UK English when drafting or revising text for humans or agents.
+description: Write natural prose in the user's voice for the intended reader. Use when drafting, rewriting, editing or proofreading human-facing material on the user's behalf, excluding routine agent replies, agent instructions and machine-facing text.
 ---
 
 # Write prose
 
-Write coherent, succinct text that its intended reader can understand on the first read. Preserve **meaning, evidence, and required wording**.
+## Overview
 
-Use **plain language**, drawing on **ISO 24495-1** and **ASD-STE100 Simplified Technical English** as guides.
+Write something the user could have written with time to edit it. Give the reader what they need to understand, decide or act.
 
-## Inputs
+## References
 
-Take the writing brief or supplied draft from the request or caller handoff. Default to UK English. Match tone and register to the brief, audience, medium, and purpose. Follow explicit language, voice, and format requests. The caller owns factual investigation, substantive decisions, required structure, persistence, and workflow validation.
+Read each reference when its condition applies.
 
-## Method
+- [Voice](references/voice.md) and [register](references/register.md) before writing or editing.
+- [Writing techniques](references/writing-techniques.md) before explaining, persuading, telling a story or deliberately engaging the reader.
+- [Technical writing](references/technical-writing.md) before writing technical material.
+- [Structure](references/structure.md) before writing longer or structured material.
+- [Natural prose](references/natural-prose.md) before reviewing any draft, including your own.
 
-1. **Orient the reader.** Lead with the useful point, stakes, or question. Include what the reader needs to understand or act. Use plain words and concrete actions, keeping specialist terms when their precision serves the audience. Ground unfamiliar concepts before relying on them. Read [voice guidance](references/preferred-voice.md) when tone or register is uncertain.
-2. **Connect the reasoning.** Give each paragraph a clear job and order the material so each part earns the next. Connect claims to useful reasons, evidence, examples, trade-offs, or consequences. Put evidence near its claim. State uncertainty and its practical effect. Ground experience, quotations, agreement, and certainty in supplied authority.
-3. **Make sentences unambiguous.** Use literal, complete sentences with one clear main point. Prefer active voice when the actor matters. Write instructions as direct commands, putting conditions before the actions they govern. Keep related conditions and consequences together. Give pronouns clear referents and keep terms consistent. Retain articles, verbs, and qualifications. Vary sentence length with the thought. Use lists for parallel items, numbers for sequences, and tables for comparisons. Read [writing techniques](references/writing-techniques.md) when explanation, emphasis, or structure needs a deliberate technique.
-4. Use full stops and commas for authored prose. **Do not use em dashes, semicolons, or parentheses**, or substitute another dash for an em dash. Reserve colons for lists and examples. Preserve exact quotations, technical literals, and required formatting. Use sentence-case headings, sparse emphasis, and no decorative emojis by default. Follow the destination's quotation-mark style and explicit presentation requirements.
-5. **Cut and check.** Read [natural prose review](references/natural-prose-review.md) before revising supplied text or reviewing a new draft. Repair unsupported claims, vague praise, stock framing, needless jargon, repetition, ambiguity, and over-compression. Cut words that do no useful work while preserving required behaviour, intensity, coverage, and completion gates. Read the whole piece again for fidelity, coherence, rhythm, and UK usage. End with the conclusion, implication, or next action it has earned.
+## Rules
 
-## Finish
+Apply every relevant rule.
 
-Return the requested text in its required form. Leave unresolved evidence gaps visible.
+- Default to UK English and the user's voice, whoever wrote the source. Honour explicit language, voice, audience, format and editing constraints.
+- Restructure, consolidate or rewrite freely within the brief. Preserve meaning, intent, attribution, required wording and degree of certainty. For proofreading, limit changes to corrections.
+- Ground claims in the conversation, supplied evidence, observed work, reliable sources already available or established knowledge. Distinguish proposals and inferences from confirmed facts.
+- Never invent measurements, quotations, evidence or personal experiences, opinions and emotions. Make invented examples, analogies and scenarios unmistakably illustrative.
+- Use full stops and commas for ordinary prose. Reserve colons for lists, examples and quotations. Never use semicolons, em dashes or substitute dashes. Recast the sentence. Keep necessary hyphens.
+- Use parentheses for occasional asides, question marks for genuine questions and exclamation marks for real enthusiasm, surprise or humour. Use ellipses sparingly for deliberate effect.
+- Preserve exact quotations, technical syntax and required formatting, including their punctuation.
+- Leave investigation, substantive decisions, saving and publication to the caller.
 
-**Done only when** the whole piece matches the brief and supplied authority, preserves required wording and behaviour, and has been checked for coherence, ambiguity, and needless verbosity. Stop when further editing would merely make it different rather than clearer or more faithful.
+## Steps
+
+Complete these steps in order.
+
+1. Establish the relationship, purpose, medium and available facts from the brief and context. Use **audience analysis** to identify what the reader already knows and what they still need.
+2. Draft or revise using **plain language**. Choose techniques only where they improve understanding, engagement or the reader's ability to act.
+3. Review the whole draft against the brief and evidence. Repair AI tells, ambiguity and awkward rhythm. Read the result through again to catch losses or distortions introduced by editing.
+
+## Output
+
+Return the following.
+
+- The requested prose in the required form, without editorial commentary unless requested.
+- Separately, any missing fact or decision that prevents an accurate result and what it affects. Withhold unsupported claims.
+
+## Completion
+
+Every check must pass before declaring the work complete. Verify silently unless evidence is required. Correct failures or report blocked work as incomplete.
+
+- [ ] The result fits the reader, purpose, voice, language, medium and requested editing scope.
+- [ ] Claims, attribution and qualifications match the evidence. Illustrations are clearly hypothetical. No material gap remains.
+- [ ] The final read found no formulaic filler, ambiguity, needless repetition or compression that obscures meaning.
+- [ ] Punctuation, exact wording, syntax and formatting satisfy the brief and rules.

@@ -1,26 +1,47 @@
 ---
-name: task-specific-name
-description: Perform {recognisable task} when {decisive trigger}.
+name: skill-name
+description: '{Capability and outcome}. Use when {triggering conditions}.'
 ---
 
-# {Task name}
+# {Skill title}
 
-Produce {observable outcome}. Preserve {essential invariant}.
+## Overview
+
+{Outcome and scope.}
 
 ## Inputs
 
-Take {task input} from {request, caller handoff or named source}. Resolve {material ambiguity or missing prerequisite} before {dependent action}.
+Resolve every prerequisite before proceeding. Ask for missing inputs and report any remaining blocker.
 
-## Method
+- {Required input and source.}
 
-1. {Concrete action grounded in the inputs}.
-2. {Action and required behaviour, with an explicit bound where premature stopping matters}.
-3. {Check the actual output or state}.
+## References
 
-## Finish
+Read each reference when its condition applies.
 
-Return {specific output and necessary evidence}.
+- [Subject](references/subject.md) when {loading condition}.
 
-**Done only when** {exhaustive, observable completion conditions}. If {blocking condition}, report {exact missing prerequisite}.
+## Rules
 
-<!-- Replace placeholders and remove this comment. Name an established method where it fits. Add resource pointers at the step that needs them, naming when to read a reference, use an asset, or run a script. -->
+Apply every relevant rule.
+
+- {Instruction, conditions and exceptions.}
+
+## Steps
+
+Complete these steps in order.
+
+1. {Prerequisite action.}
+2. {Dependent action.}
+
+## Output
+
+Return the following.
+
+- {Deliverable, format and required evidence.}
+
+## Completion
+
+Every check must pass before declaring the work complete. Verify silently unless evidence is required. Correct failures or report blocked work as incomplete.
+
+- [ ] {Observable completion condition.}

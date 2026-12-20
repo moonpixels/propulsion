@@ -1,3 +1,3 @@
 interface:
     display_name: 'Pull Request'
-    short_description: 'Open or update a PR with a succinct change description'
+    short_description: 'Commit outstanding changes and publish your branch for review'

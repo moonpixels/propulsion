@@ -1,3 +1,3 @@
 interface:
     display_name: 'Modular Design'
-    short_description: 'Hide domain knowledge behind simple interfaces'
+    short_description: 'Organise code around clear responsibilities and simple interfaces'

@@ -1,28 +1,46 @@
 ---
 name: research
-description: Produce a durable cited report when a user or calling agent requests research into a question, subject, package, or claim.
+description: Answer questions with verified evidence and cited findings. Use when asked to research a subject or when an uncertain or potentially outdated fact could materially change an answer, recommendation or implementation. Leave routine lookups to the caller.
 ---
 
 # Research
 
-Delegate **desk research** to a fresh agent and return an accessible, verified report. Keep source gathering outside the caller's context.
+## Overview
 
-If explicitly assigned as the investigator, read [the investigator procedure](references/investigation.md) and perform it directly. Otherwise follow the caller method below.
+Resolve material questions through read-only **desk research**. Keep source gathering outside the calling conversation.
 
-## Inputs
+## References
 
-Take the research question or subject from the request. Ask only when missing information would materially change the investigation.
+Read each reference when its condition applies.
 
-Save reports in `docs/research/` unless told otherwise. Preserve existing reports unless updating or replacing them was requested.
+- [Investigation](references/investigation.md) only when assigned as the investigator. Follow it directly in place of the Steps below.
 
-## Method
+## Rules
 
-1. **Brief a fresh agent.** Give it this skill's path, the request, relevant context, source access, and authorised reads and writes in a self-contained brief. Pass a user hypothesis as a claim to investigate. Start with fresh context rather than inheriting the conversation.
-2. **Keep the handoff small.** The investigator owns gathering, writing, and source verification. Request only the report path and material limitations or blockers. Relay necessary user questions through the caller. Continue independent work while it runs, then wait for completion before handing back.
-3. Check that the saved report exists. Use its content for downstream work without repeating source gathering or verification unless a specific concern warrants it.
+Apply every relevant rule.
 
-## Finish
+- Return findings in the conversation. Leave documents, decisions and external changes to the caller.
+- If missing user knowledge would change the investigation materially, ask through the caller before continuing dependent work.
 
-Return the report path and material limitations or blockers. The caller owns downstream decisions, implementation, publication, and external changes.
+## Steps
 
-**Done only when** the investigator has met its completion gate and the saved report path has been returned. Report a missing prerequisite and its dependent work without claiming completion.
+Complete these steps in order.
+
+1. Assign the investigation to a fresh subagent without inherited conversation history. Give it this skill's path and a self-contained brief covering the question, relevant context, constraints and authorised sources. Frame hypotheses as claims to test.
+2. Wait for verified findings before relying on them. Send any overlooked questions or unsupported conclusions back to the investigator.
+
+## Output
+
+Return the following.
+
+- Lead with the answer. Scale supporting detail to the question.
+- Cite material factual claims inline with direct links to the evidence. Distinguish inference from established facts.
+- Explain material disagreements, limitations and unresolved questions only where they affect the answer or confidence in it.
+
+## Completion
+
+Every check must pass before declaring the work complete. Verify silently unless evidence is required. Correct failures or report blocked work as incomplete.
+
+- [ ] A fresh investigator gathered and verified the evidence without changing files or external state.
+- [ ] Every material question has a supported answer or an explicit finding explaining what remains unknown and why.
+- [ ] The handoff preserves the evidence, qualifications and uncertainty behind each conclusion.

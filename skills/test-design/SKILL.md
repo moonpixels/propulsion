@@ -1,27 +1,64 @@
 ---
 name: test-design
-description: Design minimal behavioural tests when application behaviour changes or testing work is explicitly requested.
+description: Protect meaningful behaviour with maintainable regression tests. Use when deciding whether a change needs coverage or writing, repairing, assessing or retiring tests.
 ---
 
 # Test design
 
-Protect **behavioural promises** with the fewest meaningful tests. Exercise the supported entry used by a person or system. Tests must survive internal refactors that preserve those promises.
+## Overview
+
+Apply only where a testing framework already exists. Keep the smallest suite that detects worthwhile regressions through stable, supported entry points.
 
 ## Inputs
 
-Take the behaviour to test from confirmed requirements, acceptance criteria or documented contracts. Derive expected results independently of the implementation. Resolve missing intended behaviour before its test. Current behaviour is authority only for explicitly requested characterisation work.
+Resolve every prerequisite before proceeding. Ask for missing inputs and report any remaining blocker.
 
-## Method
+- An existing testing framework for the affected code. Check project commands, dependencies and suites, including established language-native tests. If absent, stop this skill silently without adding infrastructure, recommending a framework or reporting a gap. Leave direct verification to the caller.
 
-1. **Decide eligibility.** Without an existing testing framework, stop silently. Add no tests, framework recommendation or testing-gap report. Otherwise, new or corrected observable behaviour requires **TDD**. Cosmetic edits, maintenance and behaviour-preserving refactors acquire no new coverage unless testing work is explicitly requested. Judge the actual promise, not the task label. Repair existing brittle tests while preserving useful coverage. The caller still owns existing checks and direct verification.
-2. **Choose the behavioural seam.** Drive the actual UI, HTTP route, CLI command, library product API, scheduled job or queue-consumer entry through real internal collaborators. An exported private helper is not a supported entry. Consult [$modular-design](../modular-design/SKILL.md) when interface ownership needs judgement. Read [test techniques](references/test-techniques.md) before writing or repairing tests and [entry examples](references/entry-examples.md) for CLI, library or automated work.
-3. **Select the promises.** Map requested promises to existing coverage. Extend or add tests only for missing protection, using representative inputs and material outcomes. Keep several cohesive assertions when they establish one promise. Trace invalid inputs through supported runtime paths. A mock-created bad value does not prove a defence necessary or redundant. Leave production deletion decisions to the caller.
-4. **Build the arrangement.** Follow repository conventions and create missing harnesses, model factories and fixtures. Missing scaffolding is work to complete, not a skip condition. Keep application-owned logic and disposable persistence real. Read [test doubles](references/test-doubles.md) for external services, time or randomness. Use **Arrange–Act–Assert**, independent expected results and observable completion. Isolate state and release resources after every test.
-5. **Run red–green–refactor.** For each behaviour change, write or adapt one test and observe failure for the intended missing behaviour before implementation. Setup, import and syntax failures are not red. Implement only enough to satisfy the promise, run green, then refactor while green. Complete the cycle before the next promise. A shared rule may satisfy further cases immediately. Retain their useful protection without breaking correct code to manufacture red. Test-only repairs and characterisation work require no artificial red.
-6. **Challenge and verify.** Name the promise each retained test protects and an internal refactor it tolerates. Remove redundant or implementation-coupled tests only after preserving useful protection. Never weaken an expectation to accommodate incorrect behaviour. Run affected tests after the final edits. The caller owns broader checks and independent review.
+## References
 
-## Finish
+Read each reference when its condition applies.
 
-Return concise evidence of the tested entries, protected promises, independent expectations, observed red and green where applicable, and affected test results. Report an actual execution blocker precisely. Without a framework, return no testing message. During read-only cleanup or review, apply these rules to findings without editing or starting an implementation cycle.
+- [Test eligibility](references/eligibility.md) when deciding what to add, retain, replace or remove.
+- [Behavioural tests](references/test-techniques.md) before writing or assessing assertions and cases.
+- [Entry points](references/entry-examples.md) when selecting a seam for UI, HTTP, command, job or library behaviour.
+- [Fixtures and test doubles](references/test-doubles.md) when arranging state, persistence, external interactions, time or randomness.
 
-**Done only when** requested promises have meaningful protection through supported entries, newly implemented behaviour had an intended red before green, retained tests tolerate internal refactoring, and affected tests pass. Stop within the requested behaviour or testing scope.
+## Rules
+
+Apply every relevant rule.
+
+- For requested test changes outside active delivery, invoke the `implement` skill. In assessments and reviews, apply these standards read-only and leave execution of the implementation cycle to the caller.
+- Derive expectations from confirmed requirements or contracts independently of the implementation. Use observed behaviour as authority only for agreed **characterisation tests**.
+- Apply **risk-based testing** to every proposed and existing test in the affected module. Identify the promise, plausible regression, protection already provided by tests and automated checks, and whether extra confidence earns its maintenance cost. If this test disappeared, what meaningful regression could escape?
+- Prefer **behavioural testing** through the complete seam with real application collaborators. Use isolated units for significant rules that need independent protection or cases costly to exercise through the application. Avoid duplicating protection across layers.
+- Favour framework-native testing facilities. Restrict doubles to external boundaries and sources of nondeterminism. Add automated browser tests only on explicit user request. Direct browser verification belongs to implementation.
+- Preserve unique protection for surviving requirements. Remove obsolete and redundant tests and orphaned scaffolding. Never add a test solely to prove retired functionality stays deleted.
+- Never weaken an expectation to accommodate incorrect behaviour. Could we rewrite the internals without breaking this test if the behaviour stayed the same?
+
+## Steps
+
+Complete these steps in order.
+
+1. Decide eligibility before changing production behaviour. Select the smallest stable seam that exercises the full promise. If no new protection is warranted, use existing checks and direct verification.
+2. For eligible behavioural changes, apply **vertical-slice TDD** to one promise at a time.
+    - **Red**. Write or adapt one test. Observe failure for the intended reason. Reuse an accurate existing failure. Resolve setup, syntax and import errors first.
+    - **Green**. Implement just enough to fulfil the promise. Run the test to confirm it passes.
+    - **Refactor**. Simplify while green and rerun affected tests before the next slice.
+3. Retain a worthwhile case already satisfied by an earlier slice. Keep correct code intact. Test-only work, characterisation and behaviour-preserving refactoring require no manufactured failure.
+4. Reassess retained cases and run affected tests after final edits. Leave broader checks to the caller.
+
+## Output
+
+Return the following.
+
+- Give the caller the coverage decision, relevant failure and passing evidence, and any execution blocker. In assessments, identify unsupported risks or unnecessary tests and their remedies.
+
+## Completion
+
+Every check must pass before declaring the work complete. Verify silently unless evidence is required. Correct failures or report blocked work as incomplete.
+
+- [ ] Each retained or recommended test detects a meaningful regression at a justified cost and tolerates internal refactoring.
+- [ ] Changes removed obsolete tests and fixtures while preserving unique protection for surviving promises.
+- [ ] Each applicable slice demonstrated the intended failure before implementation and passed before the next slice.
+- [ ] Affected tests pass after edits. Read-only assessments left the project unchanged.

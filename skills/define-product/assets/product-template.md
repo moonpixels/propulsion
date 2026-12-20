@@ -1,47 +1,51 @@
 # {Product name}
 
-<!-- Replace prompts with confirmed content. Keep useful local conventions. Omit a conditional section only after checking its materiality. Preserve existing identifiers and specification links. -->
+## Overview
 
-## Product overview
+{Product and purpose}
 
-{Problem, intended users, product purpose and distinguishing value. State the whole-product boundary.}
+## Problem
 
-## Users and needs
+{Current situation and shortcomings}
 
-{Who encounters the problem, in what context, what they need to achieve and how they do it today. Include relevant accessibility and operational needs. Separate observed evidence from assumptions.}
+## Users
 
-## Goals and success
+### {User group}
 
-{Desired outcomes and observable success measures. Supply thresholds and measurement context where confirmed.}
+{Context and needs}
 
-## Scope and exclusions
+## Goals
 
-{Included outcomes, external responsibilities and explicit exclusions. Identify deliberately deferred capabilities separately.}
+{Outcomes and indicators of success}
 
-## Principal journeys
+## User journeys
 
 ### {Journey name}
 
-{Actor or initiating event, entry, main activities, intended outcome, material failure or refusal, recovery and exit. Reference the features that support the journey. Keep detailed rules for feature specification.}
+{Trigger, actions and outcome}
 
-## Feature index
+## Features
 
-| ID      | Feature | Brief description                         | Supports          | Specification |
-| ------- | ------- | ----------------------------------------- | ----------------- | ------------- |
-| FEAT-01 | {Name}  | {Beneficiary, outcome and brief boundary} | {Journey or goal} |               |
+### {Feature name}
 
-<!-- Add all agreed features at high level. Leave new Specification cells empty. Link completed specifications here. Use existing IDs when revising. -->
+{Purpose}
 
-## System-wide requirements
+- {Behavioural requirement}
 
-{Group material shared requirements under useful headings. Cover quality, interfaces and integrations, information lifecycle, security and privacy, safety and compliance, technology constraints, operations and retirement. Establish immateriality before omitting a concern.}
+## Shared requirements
 
-- **{Stable requirement ID}:** {Requirement, affected scope, reason or source, and observable measure or response where applicable. Distinguish mandates from preferences.}
+### {Category}
 
-## Assumptions, dependencies and risks
+- {Requirement}
 
-{For each material item, state evidence, consequence, affected scope and resolution condition. Identify detail deliberately left for feature specification.}
+## Out of scope
 
-## Evidence and decisions
+- {Exclusion}
 
-{Precise links to research, observed current behaviour, glossary and existing rationale. Record confirmed product decisions and their reasons here when this document owns them.}
+## Future considerations
+
+- {Uncommitted idea}
+
+## Assumptions and risks
+
+- {Assumption or risk, consequence and validation}

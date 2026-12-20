@@ -1,7 +1,13 @@
 # {Project name} glossary
 
-## Language
+## Shared
 
-### {Optional descriptive concept group}
+**{Term common to multiple contexts}** — {Definition}
 
-**{Canonical term}**: {Define the term's project-specific meaning in one or two concise sentences.}
+## {Bounded context}
+
+**{Canonical term}** — {Definition}
+
+### {Concept group}
+
+**{Canonical term}** — {Definition}

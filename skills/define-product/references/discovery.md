@@ -1,38 +1,24 @@
 # Product discovery
 
-Use these lenses to prepare a broad **story map** before deepening one feature.
+## Find the need
 
-## Find the problem and boundary
+- Ground the problem in a recent attempt or a clearly hypothetical scenario. Establish who faced it, what triggered it, what they tried and where it fell short. Explore the improvement that would matter to them.
+- Treat a proposed solution as a hypothesis. Distinguish first-hand experience, reported behaviour and speculation. A creator's preference establishes intent. Evidence of demand needs support from the intended audience.
+- Use **Opportunity Solution Trees** to connect desired outcomes to unmet needs and alternative ways to meet them. Include existing workarounds where viable.
+- Apply **divergent and convergent thinking**. Suggest overlooked opportunities and simpler alternatives. Challenge your own proposals as rigorously as the user's. Compare benefits, costs and contradictions against the goal. Include only agreed capabilities.
 
-Explore the idea through the problem it solves, who experiences it, concrete situations, current alternatives and the change sought. Challenge a proposed feature that lacks a need. Distinguish confirmed intentions from evidence of demand. Consider whether a simpler product, manual process or no new software could meet the goal.
+When a reader loses book recommendations in group chats, explore whether they need to find the title again or remember why a friend suggested it. A private note might meet the second need without introducing a social network.
 
-Establish users, relevant system actors, accessibility needs, channels and operating conditions. Separate product responsibilities from external systems. Distinguish required constraints from preferences, including commercial limits when they change the product.
+## Walk the whole product
 
-For an existing product, inspect representative entry points, public contracts, tests, data and operations. Reconstruct actual journeys without turning every code structure or old configuration into a target requirement.
+- Use **User Story Mapping**. Map each user's journey from trigger to outcome before deepening features. Include relevant offline steps, other actors, system events and handovers.
+- Replay each journey with the product. Explore who can do what, under which conditions and with what result. Test boundaries, conflicting actions, refusal, cancellation, failure, recovery and exit where relevant.
+- Check accessibility, performance, capacity, reliability, privacy, security, data lifecycle, operating environments, integrations and legal or commercial constraints. Pursue a requirement only if omitting it could allow an implementation that fails an agreed expectation.
+- Use **quality attribute scenarios**. Establish the situation and observable response. Turn “works offline” into the specific actions that remain available and what happens on reconnection. Confirm any thresholds with evidence or the user.
+- Resolve the behaviour users depend on. For duplicate books, settle whether two editions count as one book and what happens on a repeat scan. Leave storage and scanning technology open unless mandated.
 
-## Walk the whole lifecycle
+## Test the definition
 
-Tell each user's journey from its trigger to value and exit. Explore setup and onboarding, recurring use, changes and cancellation, refusal, failure, recovery, support, export and retirement where relevant. Include administrator and system-initiated paths that the main user journey hides.
-
-Ask what each activity requires the product to do. Group those responsibilities into high-level features. Then walk the map backwards to find features with no purpose and needs with no feature. A feature can support several journeys. A journey can require several features.
-
-For example, “a place to book rooms” can expose finding availability, booking, changing or cancelling, conflict prevention, room administration and outage recovery. Confirm which belong before diving into booking fields. Authentication and notifications earn entries only when their responsibilities are needed.
-
-## Probe shared requirements
-
-Check what must remain true across features and implementations:
-
-- Qualities in their actual operating context, such as accessibility, availability, responsiveness and scale.
-- Data purpose, ownership, sensitivity, retention, deletion, export and residency.
-- External exchanges, trust boundaries, provider limits and failure consequences.
-- Security, privacy, safety and applicable obligations.
-- Mandated platforms, supported clients, hosting and other hard constraints.
-- Operations, observability, support, recovery and eventual retirement.
-
-Turn “fast” or “secure” into the required response or guarantee in a concrete situation. Resolve uncertain factual obligations through evidence. Ask the user to decide intent and trade-offs.
-
-## Keep depth deliberate
-
-Product definition establishes the full high-level map. Feature specification settles detailed policies and consequential solution choices for selected features. Record an unresolved detail at the later level only when its alternatives leave the product boundary and high-level requirements coherent.
-
-For room booking, establish whether fair access is required and recurring bookings belong in scope. Reserve exact duration, advance-booking and cancellation-cutoff rules for feature specification unless a product-wide mandate already fixes them.
+- Use **assumption mapping** to prioritise uncertain assumptions with serious consequences. Challenge each material assumption, explain what changes if it fails and how to test it. Obtain informed acceptance of remaining uncertainty. An undecided product rule still blocks confirmation.
+- Check **bidirectional traceability**. Follow each need to a journey, capability, shared requirement or agreed scope boundary. Walk each journey using only included capabilities. Trace every feature and shared requirement back to a need, goal or constraint. Resolve gaps, conflicts and unjustified scope.
+- Apply the completeness test. Could two competent engineers independently build materially different user experiences from the document because a product decision was missing? If so, resolve that decision.

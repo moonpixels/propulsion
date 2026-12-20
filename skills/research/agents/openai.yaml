@@ -1,4 +1,3 @@
 interface:
     display_name: 'Research'
-    short_description: 'Delegate research and save an accessible cited report'
-    default_prompt: 'Use $research to investigate this subject and save a cited report.'
+    short_description: 'Get answers backed by credible sources with clear caveats'

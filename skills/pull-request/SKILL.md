@@ -1,25 +1,56 @@
 ---
 name: pull-request
-description: Publish a branch with a Conventional Commit title and succinct description when asked to open or update its pull request.
+description: Publish a branch for review with a concise account of the change. Use when asked to open a pull request or publish further changes to an existing one.
 ---
 
 # Pull request
 
-Publish the complete branch as **one matching open pull request** with a relevant title and description.
+## Overview
 
-## Inputs
+Publish the complete branch as one matching open pull request. Leave standalone title, description and other metadata edits to the caller without starting this workflow.
 
-Take the branch to publish from the request or current Git state. Resolve the host, target repository, named head branch, and base before publication. Use an existing matching PR's base and readiness unless the request changes them. Ask only when inspection leaves a material ambiguity.
+## Rules
 
-## Method
+Apply every relevant rule.
 
-1. Read [$commit](../commit/SKILL.md) for the title conventions. Invoke it whenever uncommitted changes exist. Continue only after it completes.
-2. Inspect the complete branch diff against its base, including earlier commits. Invoke [$write-prose](../write-prose/SKILL.md) for a Conventional Commit title summarising the full change and a succinct description covering **what changed, why, and the resulting behaviour**. Include limitations only when they affect interpretation of the implemented behaviour. Preserve required PR template fields. Keep routine check results and execution history out of the description unless a required template field calls for them.
-3. Push the intended branch without rewriting remote history. Reuse a matching open PR and check its title and description against the full diff and these requirements. Update either when stale or noncompliant. Otherwise create one PR, ready by default. Preserve an existing PR's readiness unless directed to change it. After an uncertain mutation result, read host state before retrying to avoid duplicates.
-4. Read back the PR's URL, title, body, head, base, readiness, and published revision. Verify that the revision matches the intended local head and that the metadata describes the complete change.
+- Apply **idempotency**. Reuse the matching open PR. Update only stale or noncompliant fields. After an uncertain result, read remote state before retrying.
+- Honour explicit readiness requests. Otherwise, open new PRs ready for review and preserve existing readiness.
+- Read the `commit` skill for **Conventional Commits** rules even on a clean branch. Title the PR for the primary outcome of the full diff. Mark and explain any breaking change, even in a secondary part of the work.
+- Write concise UK English. Explain why the change was needed, what changed and the resulting behaviour. Include trade-offs, limitations or intentional exceptions when they affect interpretation.
+- Preserve relevant human context, issue links and required template fields. Use headings or lists only when they aid comprehension or the template requires them.
+- Omit implementation inventories, routine check results and execution history unless required by the template. Leave reviewer comments to the caller.
 
-## Finish
+When the title already describes the fix, use the description to explain the risk and the new behaviour.
 
-Return the PR title and URL. Report available check results, blockers and material validation limitations in the chat handoff, distinguishing local evidence from remote CI status.
+```text
+Title: fix(auth): invalidate sessions after a password reset
 
-**Done only when** all uncommitted work is recorded and the matching open PR contains the intended revision, base, readiness, title, and description. Report failures with remaining work preserved. Stop before review, merge, release, deployment, or ongoing CI monitoring.
+Repetitive: Invalidates sessions when a password is reset.
+
+Useful: Anyone with a stolen session could keep using it after a password reset. Resetting a password now signs the user out on all devices.
+```
+
+## Steps
+
+Complete these steps in order.
+
+1. Resolve the remote repository, source branch and any matching open PR. Use the requested base, otherwise the existing PR's base, falling back to the remote default. Ask if the target remains ambiguous. Fetch the current remote refs.
+2. On the default branch, stop if local and remote histories have diverged or the transfer is uncertain. Create and switch to a descriptive feature branch following local conventions. Verify it retains the original tip and outstanding work before moving the local default branch to its remote tip.
+3. For outstanding changes, invoke the `commit` skill with any explicit scope. Require success before proceeding.
+4. Inspect the complete diff from the merge base with the target. Reconcile the title and description against that diff and the existing PR.
+5. Push the feature branch without rewriting remote history. Create or update the PR as needed.
+6. Read back the PR from the host and compare it with the intended publication.
+
+## Output
+
+Return the following.
+
+- The verified PR title and URL, or the blocker and remaining work.
+
+## Completion
+
+Every check must pass before declaring the work complete. Verify silently unless evidence is required. Correct failures or report blocked work as incomplete.
+
+- [ ] After a transfer, the feature branch retains every unpushed commit and the local default matches its remote.
+- [ ] Exactly one matching PR is open with the intended head branch, base and readiness. Its published revision matches local HEAD.
+- [ ] The title and description account for the complete change and preserve relevant context and required fields.

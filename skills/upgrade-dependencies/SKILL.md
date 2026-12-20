@@ -1,29 +1,58 @@
 ---
 name: upgrade-dependencies
-description: Upgrade a codebase's dependencies when the user requests package, build, CI, or runtime version updates.
+description: Upgrade project dependencies and modernise the code that uses them. Use when asked to update packages, frameworks, runtimes, build tools, CI dependencies, container images or installed skills.
+disable-model-invocation: true
 ---
 
 # Upgrade dependencies
 
-Deliver the newest compatible stable dependencies within scope through **incremental migration**. Preserve existing behaviour and unrelated work.
+## Overview
 
-## Inputs
+Upgrade every in-scope dependency to the latest stable release allowed by the agreed constraints. Preserve user-facing behaviour and use the upgraded capabilities to simplify the codebase.
 
-Take the codebase and limits from the request. By default, include major upgrades, development packages, package-manager pins, CI actions, and build or container dependencies. Change language/runtime versions only when requested. Prefer the newest compatible LTS, or actively supported stable release where LTS does not exist. Explicit limits take precedence.
+## References
 
-Use repository instructions, manifests, lockfiles, workspace ownership, runtime pins, and CI or deployment constraints. Resolve discoverable facts first. Invoke [$elicit-with-context](../elicit-with-context/SKILL.md) only for unresolved material decisions, such as expanding scope to unblock a target. Leave commits, publication, deployment, and machine-wide changes to separately authorised work.
+Read each reference when its condition applies.
 
-## Method
+- [Discovery](references/discovery.md) before inventorying project dependencies.
+- [Targets and sequencing](references/targets.md) when assessing available upgrades or resolving constraints.
+- [Migration and modernisation](references/upgrade-techniques.md) before researching the first batch.
+- [Verification and recovery](references/verification.md) before changing any project files.
 
-1. **Establish the baseline.** Identify dependency managers and actual tool/runtime versions. Inspect the working tree, run repository-required checks and available audits, and record existing failures. Inventory installed, allowed, and latest versions with native outdated commands. Include versioned CI and container references that these commands miss. Establish a way to restore only your changes before upgrading.
-2. **Research before changing.** For each proposed batch, consult current official releases, support policies, compatibility metadata, changelogs, and upgrade guides across the entire installed-to-target interval. Map relevant breaking changes to code and configuration. Check peers, plugins, extensions, runtimes, platforms, affected workspaces, and known consuming projects. Record target versions, source links, required migrations, and compatibility evidence. Use solver diagnostics or dry runs where supported. Missing documentation is not proof of compatibility. Resolve missing evidence through official source or maintainer guidance, or block that target.
-3. **Sequence verifiable batches.** Prioritise critical security fixes and blocking dependencies. For stale dependencies, bring the current major to its latest compatible patch/minor before major migration. Keep coupled dependencies together. Default to one major at a time, using each major's latest compatible patch. Take a shorter path only when official guidance explicitly supports it. Follow documented migration order and ecosystem pre-1.0 rules. Hold back unsupported, withdrawn, or incompatible targets with reasons. Preserve security policies and resolve conflicts rather than bypassing checks.
-4. **Upgrade with native tools.** Use package-manager or framework upgrade commands and official codemods, with researched targets or bounded ranges. Verify command semantics against the installed CLI. Preserve dependency classification, range conventions, and workspace ownership. Let the manager generate lockfiles. Edit version declarations directly only where native tooling cannot express the change. Apply all required code and configuration migrations. Align affected project, container, and CI pins within scope, verifying release identifiers and preserving immutable pins. Read [upgrade techniques](references/upgrade-techniques.md) when targeting commands, coupled migrations, runtime constraints, or recovery need examples.
-5. **Verify every batch before continuing.** Inspect actual resolved versions, manifest and lockfile diffs, unexpected transitive changes, and codemod output against the research and scope. Investigate newly exposed compatibility or migration requirements. Run repository-required checks and relevant behaviour tests. Add focused regression coverage where a migration exposes a material gap. Diagnose regressions and repair or restore the batch before dependent work continues. Preserve prior verified batches and unrelated edits. Continue independent work where safe, recording any blocked remainder.
-6. **Prove the final state.** Reproduce installation from the final lockfiles with the configured tooling. Verify the resolved dependency graph and platform requirements, then run all required checks, available audits, and affected behaviour checks under the target runtime. Distinguish configured pins from versions actually tested. Rerun outdated discovery and review the complete diff. Account for every in-scope upgrade as applied or held back with evidence. Report unavailable checks and inherited failures separately from regressions.
+## Rules
 
-## Finish
+Apply every relevant rule.
 
-Return the upgraded codebase, old-to-new versions, required migrations and sources, validation commands and results, held-back items and reasons, and remaining limitations. Keep optional API changes and larger refactors separate. Local checks prove only the environments exercised.
+- Treat explicit invocation as authorisation for routine project upgrades, including major package and framework releases. Honour user limits and deliberate project restrictions. Leave global installations, machine configuration, commits, publication and deployment alone.
+- Obtain user agreement for major environment upgrades, changes to external build, hosting, deployment or operational requirements, changes to platform support, dependency replacements, destructive migrations or significant architectural changes.
+- Invoke the `elicit` skill to resolve material decisions before affected work. Surface known decisions together with current and proposed versions, impact, dependent upgrades and a recommendation.
+- Adapt application code to preserve user-facing behaviour on the target release. Migration effort and changed defaults never justify settling for an older version.
+- Preserve existing work and security controls. Never force resolution, bypass compatibility checks or weaken integrity guarantees to make an upgrade pass.
 
-**Done only when** every in-scope item is accounted for, the chosen set installs reproducibly, required migrations are complete, and compatibility, required checks, and affected behaviour pass. A blocker or unavailable verification leaves the affected work incomplete. Report the exact constraint, verified progress, and next action rather than claiming completion.
+## Steps
+
+Complete these steps in order.
+
+1. Discover project-owned dependencies and linked version declarations. Identify the actual environment and working changes. Run baseline project checks and available security audits.
+2. Choose targets and plan reversible batches. Prioritise security fixes and prerequisites. Resolve known user decisions upfront. When a replacement is needed, invoke the `select-packages` skill to evaluate alternatives before seeking agreement.
+3. If no change is available within scope, report the evidence and any blockers. Otherwise invoke the `implement` skill once for the whole authorised change. Supply the targets, scope, constraints, baseline, decisions and verification requirements. Run the remaining steps inside that workflow. Treat each batch as an increment.
+4. For each batch, apply **incremental migration**.
+    - Invoke the `research` skill for the batch. Require version-specific evidence covering the whole upgrade interval for every directly managed dependency before changing it.
+    - Checkpoint the current state. Use native upgrade tooling. Complete required migrations, then apply justified modernisation throughout affected usage.
+    - Verify the batch before advancing. Diagnose failures, recover unsuccessful changes and continue independent upgrades where safe.
+5. Reproduce the final installation, repeat audits and outdated discovery, and reconcile every in-scope item. Require comprehensive verification and independent review of the combined change through the active implementation.
+
+## Output
+
+Return the following.
+
+- Summarise significant upgrades, simplifications, removals, verification, review and security findings inline. For each constrained target, name the newer release and the constraint. Explain each outstanding upgrade, unresolved vulnerability or verification gap with its consequence and next action. Link decisive sources where useful. Leave routine version changes in the diff. Create no report files.
+
+## Completion
+
+Every check must pass before declaring the work complete. Verify silently unless evidence is required. Correct failures or report blocked work as incomplete.
+
+- [ ] Every retained in-scope dependency resolves to its latest stable release within agreed constraints. Any unmet target leaves the upgrade incomplete. Material changes have user agreement.
+- [ ] Release evidence covers every direct upgrade. All applicable migrations and justified simplifications are complete.
+- [ ] For changes, the installation is reproducible, checks establish compatibility and preserved behaviour, and independent review covers the final result.
+- [ ] No unsuccessful batch changes remain. Security findings, blocked work and unverified environments are explicit.

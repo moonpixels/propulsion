@@ -1,3 +1,0 @@
-interface:
-    display_name: 'Maintain Decision Records'
-    short_description: 'Preserve exceptional rationale and ADR history'

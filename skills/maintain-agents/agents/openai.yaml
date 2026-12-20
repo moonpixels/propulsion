@@ -1,3 +1,3 @@
 interface:
     display_name: 'Maintain AGENTS.md'
-    short_description: 'Create and maintain a lean project AGENTS.md'
+    short_description: 'Set up or update your project’s instructions for coding agents'

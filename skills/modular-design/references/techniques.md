@@ -1,43 +1,37 @@
-# Design techniques
+# Choosing a design
 
-Choose a technique for an observed ownership or dependency problem. A pattern name does not justify extra code. Use the repository's language and framework idioms. Existing-code transformations live in [code cleanup](../../code-cleanup/references/refactorings.md).
+## Compare two viable boundaries
 
-## Information hiding and single responsibility
+A checkout needs a shipping quote. Both designs offer `quote(parcel, destination)` and hide the carrier's units, authentication and error codes.
 
-Own a coherent body of domain knowledge behind one interface. Apply the **single responsibility principle** to reasons for change, not one class per operation. A parser can own loading, validation and decoding when they protect one grammar. A module serving unrelated domain policies needs separate owners.
+| Design                                    | Where a carrier protocol change lands | Cost and benefit                                                   |
+| ----------------------------------------- | ------------------------------------- | ------------------------------------------------------------------ |
+| Concrete quotes module                    | Its private integration               | One place to navigate for a single current carrier                 |
+| Checkout-owned port and a carrier adapter | The adapter                           | A second contract lets checkout run with distinct current carriers |
 
-Keep related state and behaviour together. Consumers should ask `order.totalWeightGrams()` rather than repeat knowledge of its line representation. Keep consumers' independent policies with those consumers. Follow an actual change trace before deciding to combine or separate owners.
+Choose the concrete module for one integration unless substitution already matters. Use **Dependency Inversion** and **Ports and Adapters** when policy must run independently of a volatile mechanism. Express the port in domain language. A mirror of the vendor SDK exposes the same protocol twice.
 
-## Dependency inversion and ports and adapters
+## Keep decisions and effects coherent
 
-Apply **dependency inversion** when domain policy knows a volatile external mechanism. State the smallest contract in the policy's language. An adapter translates the external protocol into that contract.
+Use a **Functional Core, Imperative Shell** when deterministic rules have useful inputs and outcomes of their own. Let a renewal operation load the account, evaluate eligibility at a supplied instant and apply the result. Keep the transaction, effect order and failure recovery under one owner. A single comparison rarely needs a policy class.
 
-For example, invoicing asks a rate source for a jurisdiction's tax rate. Its vendor adapter owns authentication, response fields and provider errors. Invoicing importing the vendor's response type leaks that protocol. Mirroring every SDK operation behind an interface preserves the leak and adds navigation.
+## Make illegal states unrepresentable
 
-Use **ports and adapters** where an application operation must remain independent of delivery or persistence technology. A concrete module can hide the mechanism without a language interface. Add a substitution seam only when current execution, replacement or integration requires it. A clock parameter can make expiry policy deterministic. A factory hierarchy around every local helper adds needless variation.
+When completion means a timestamp exists, keep one fact.
 
-## Constructive modelling and one source of truth
+```js
+// Before, these facts can disagree.
+const work = { complete: false, completedAt: instant };
 
-Use **algebraic data types** or the language's equivalent to make invalid combinations unrepresentable. Model meaningful variants, exhaust them, and derive duplicated state. Parse untrusted input at the real boundary. Internal type annotations alone provide no runtime validation.
+// After, derive completion from the timestamp.
+const work = { completedAt: instant };
+const complete = work.completedAt !== null;
+```
 
-Choose structures that remove actual branching. A lookup table suits fixed mappings. A state machine suits valid lifecycle transitions. A reducer can give state updates one owner. Keep a simple exhaustive conditional when it already expresses the rule directly. Do not create a class hierarchy just to disguise that conditional.
+If cancellation has a separate reason and permitted transitions, use **algebraic data types** or equivalent explicit variants. Derive redundant flags. Keep required wire formats at the boundary.
 
-Derive types and registrations from their authoritative schema or definition where practical. Two hand-maintained lists of the same variants create coordinated edits. Keep one source and derive the other, or enforce agreement mechanically when independent definitions are required.
+## Choose the dependency direction
 
-## Functional core, imperative shell
+Use **Bounded Contexts** where the same term carries different rules. Share identity between sales and support without forcing pricing tiers and ticket permissions into one customer model.
 
-Separate substantial deterministic decisions from I/O when explicit values give them a clear contract. A renewal policy can receive subscription state and the current time and return a decision. A narrow job handler loads the inputs and applies that decision.
-
-Keep transactional ownership and effect ordering together. A trivial comparison does not need a separate policy class. A shell that exposes every intermediate mutation to callers loses the invariant the separation should protect.
-
-## Composition and substitutability
-
-Prefer **composition** for assembled capabilities. Each collaborator must own meaningful policy or mechanism. A checkout that coordinates payment and stock can be deep. A service forwarding the same call to another service owns nothing new.
-
-Apply the **Liskov substitution principle** when using inheritance. Every subtype must honour supported preconditions, outcomes, errors and effects. A read-only repository that inherits `save` and throws violates its writable base contract. Use a narrower contract or composition. Required framework inheritance remains valid when its lifecycle contract is honoured.
-
-## Bounded contexts and conceptual contours
-
-Use **bounded contexts** when the same word has different meanings and invariants. Sales eligibility and support entitlement may have separate customer models with explicit identity translation. A universal customer full of optional fields couples unrelated policies. Different folder names alone do not establish different meanings.
-
-Use **conceptual contours** to keep identity, state and invariants together at a natural domain grain. A standalone domain service earns its place for a process that belongs to no existing entity or value object. A generic utilities module collecting unrelated rules gives them no coherent owner.
+Prefer **Composition** when collaborators own distinct capabilities. Apply the **Liskov Substitution Principle** to inheritance. A read-only view cannot fulfil a contract that promises writes. Narrow the contract or delegate reads. Keep framework inheritance that honours its lifecycle.

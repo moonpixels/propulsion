@@ -1,3 +1,0 @@
-interface:
-    display_name: 'Measure Code Complexity'
-    short_description: 'Measure current code and interpret complexity signals'
