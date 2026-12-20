@@ -67,7 +67,7 @@ Your agent harness can select most skills automatically. You'll need to call `de
 |                 | [upgrade-dependencies](skills/upgrade-dependencies/SKILL.md)                 | Updates dependencies and tooling, then modernises the code that uses them.                                     |
 |                 | [maintain-agents](skills/maintain-agents/SKILL.md)                           | Creates or updates `AGENTS.md` at your request.                                                                |
 |                 | [maintain-ubiquitous-language](skills/maintain-ubiquitous-language/SKILL.md) | Clarifies project terminology and keeps `GLOSSARY.md` current.                                                 |
-| **Writing**     | [write-prose](skills/write-prose/SKILL.md)                                   | Writes and edits in your voice for the intended audience.                                                      |
+| **Writing**     | [write-prose](skills/write-prose/SKILL.md)                                   | Writes and edits in a natural, human voice suited to the reader.                                               |
 |                 | [write-skill](skills/write-skill/SKILL.md)                                   | Creates, reviews and tests agent skills.                                                                       |
 
 ## Acknowledgements
